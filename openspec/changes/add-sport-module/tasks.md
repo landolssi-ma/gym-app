@@ -34,8 +34,8 @@
 
 ## 7. App — program management UI
 
-- [ ] 7.1 Create `apps/web/features/sport/components/programs-panel.tsx` with list, create, edit, duplicate and delete program flows; use `ConfirmDeleteDialog` for deletion; wrap in `FeatureBoundary` with a skeleton; verify CRUD actions call the correct service methods
-- [ ] 7.2 Create the program day schedule editor within `programs-panel.tsx`: add/edit/remove days, set muscle groups or mark as rest; verify day changes persist via the API
+- [x] 7.1 Create `apps/web/features/sport/components/programs-panel.tsx` with list, create, edit, duplicate and delete program flows; use `ConfirmDeleteDialog` for deletion; wrap in `FeatureBoundary` with a skeleton; verify CRUD actions call the correct service methods
+- [x] 7.2 Create the program day schedule editor within `programs-panel.tsx`: add/edit/remove days, set muscle groups or mark as rest; verify day changes persist via the API
 
 ## 8. App — exercise library UI
 
