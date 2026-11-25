@@ -1,7 +1,7 @@
 import { Hono } from "hono"
 import { z } from "zod"
 
-import { and, asc, desc, eq, sportProgramDays, sportPrograms } from "@workspace/db"
+import { and, asc, desc, eq, sql, sportProgramDays, sportPrograms } from "@workspace/db"
 
 import { requireUser, type GuardEnv } from "../../guards"
 import { json } from "../../validate"
@@ -20,6 +20,7 @@ const notFound = { error: "not_found" } as const
 const isUuid = (id: string) => z.uuid().safeParse(id).success
 
 const programCols = { id: sportPrograms.id, userId: sportPrograms.userId, name: sportPrograms.name, durationWeeks: sportPrograms.durationWeeks, createdAt: sportPrograms.createdAt, updatedAt: sportPrograms.updatedAt }
+const programListCols = { ...programCols, dayCount: sql<number>`(select count(*)::int from ${sportProgramDays} where ${sportProgramDays.programId} = ${sportPrograms.id})`.as("day_count") }
 const dayCols = { id: sportProgramDays.id, programId: sportProgramDays.programId, name: sportProgramDays.name, isRest: sportProgramDays.isRest, muscleGroups: sportProgramDays.muscleGroups, position: sportProgramDays.position }
 
 const own = (userId: string, id: string) => and(eq(sportPrograms.userId, userId), eq(sportPrograms.id, id))
@@ -28,7 +29,7 @@ export const sportProgramsRoutes = new Hono<GuardEnv>()
   .use(requireUser)
   // Programs CRUD
   .get("/", async (c) => {
-    const rows = await c.var.deps.db.select(programCols).from(sportPrograms).where(eq(sportPrograms.userId, c.var.userId)).orderBy(desc(sportPrograms.createdAt))
+    const rows = await c.var.deps.db.select(programListCols).from(sportPrograms).where(eq(sportPrograms.userId, c.var.userId)).orderBy(desc(sportPrograms.createdAt))
     return c.json({ programs: rows })
   })
   .post("/", json(Create), async (c) => {
