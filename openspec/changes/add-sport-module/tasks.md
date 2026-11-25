@@ -14,8 +14,8 @@
 
 ## 3. API — exercises routes
 
-- [ ] 3.1 Create `packages/api/src/routes/sport/exercises.ts` with `GET /api/sport/exercises` (list built-ins + user customs, optional `?group=` filter), `GET /api/sport/exercises/:id`, `POST /api/sport/exercises` (create custom), `PATCH /api/sport/exercises/:id` (custom only, returns 403 on built-in), `DELETE /api/sport/exercises/:id` (custom only, sets FK null on existing sets and copies name snapshot); verify built-in delete returns 403 and cross-account custom edit returns 404
-- [ ] 3.2 Mount exercises router and add its routes to `route-table.test.ts`; verify `pnpm test` passes
+- [x] 3.1 Create `packages/api/src/routes/sport/exercises.ts` with `GET /api/sport/exercises` (list built-ins + user customs, optional `?group=` filter), `GET /api/sport/exercises/:id`, `POST /api/sport/exercises` (create custom), `PATCH /api/sport/exercises/:id` (custom only, returns 403 on built-in), `DELETE /api/sport/exercises/:id` (custom only, sets FK null on existing sets and copies name snapshot); verify built-in delete returns 403 and cross-account custom edit returns 404
+- [x] 3.2 Mount exercises router and add its routes to `route-table.test.ts`; verify `pnpm test` passes
 
 ## 4. API — sessions and history routes
 
