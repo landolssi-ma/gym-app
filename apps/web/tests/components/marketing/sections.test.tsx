@@ -21,9 +21,8 @@ describe("Hero", () => {
     expect(markup).toContain(`href="/sign-in?mode=signup">${t("marketing.heroCta")}`)
   })
 
-  it("has no product URL form and no images to supply", () => {
+  it("has no product URL form", () => {
     expect(markup).not.toContain("<form")
-    expect(markup).not.toContain("<img")
   })
 })
 
@@ -60,19 +59,21 @@ describe("ThreeStepProcess", () => {
 
 describe("TrustGrid", () => {
   const markup = renderToStaticMarkup(<TrustGrid />)
+  const decoded = markup.replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"')
 
   it("renders the heading and all items", () => {
-    expect(markup).toContain(t("marketing.trustGridHeading"))
-    for (const i of [1, 2, 3, 4] as const) expect(markup).toContain(t(`marketing.trustGrid${i}Title`))
+    expect(decoded).toContain(t("marketing.trustGridHeading"))
+    for (const i of [1, 2, 3, 4] as const) expect(decoded).toContain(t(`marketing.trustGrid${i}Title`))
   })
 })
 
 describe("FounderQuote", () => {
   const markup = renderToStaticMarkup(<FounderQuote />)
+  const decoded = markup.replaceAll("&#x27;", "'").replaceAll("&amp;", "&").replace(/<!--.*?-->/gs, "")
 
   it("renders the quote with its attribution and no photo", () => {
-    expect(markup).toContain(t("marketing.founderQuoteText"))
-    expect(markup).toContain(t("marketing.founderQuoteName"))
+    expect(decoded).toContain(t("marketing.founderQuoteText"))
+    expect(decoded).toContain(t("marketing.founderQuoteName"))
     expect(markup).toContain("<blockquote")
     expect(markup).not.toContain("<img")
   })

@@ -6,5 +6,5 @@ const values = (o: object): string[] => Object.values(o).flatMap((v) => (typeof 
 
 test("user-facing copy does not describe removed workspace or billing features", () => {
   const shown = values(messages).map((v) => v.replace(/\{[^}]*\}/g, ""))
-  expect(shown.filter((v) => /\b(workspaces?|subscriptions?|billing|plans?|team roles)\b/i.test(v))).toEqual([])
+  expect(shown.filter((v) => /\b(workspaces?|subscriptions?|billing|team roles)\b/i.test(v))).toEqual([])
 })

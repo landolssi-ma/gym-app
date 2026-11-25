@@ -9,7 +9,8 @@ import HomePage from "../../../app/page"
 import { renderServer } from "../../helpers/render-server"
 
 const markup = await renderServer(<HomePage />)
-const text = markup.replace(/<[^>]*>/g, "").replaceAll("&amp;", "&")
+const decode = (s: string) => s.replace(/<[^>]*>/g, "").replace(/<!--.*?-->/gs, "").replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&#x2019;", "’")
+const text = decode(markup)
 
 describe("HomePage", () => {
   it("renders every section in order", () => {
@@ -19,7 +20,7 @@ describe("HomePage", () => {
       t("marketing.howItWorksHeading"),
       t("marketing.threeStepHeading"),
       t("marketing.trustGridHeading"),
-      t("marketing.founderQuoteText"),
+      t("marketing.founderEyebrow"),
       t("marketing.faqHeading"),
       t("marketing.finalCtaHeading"),
     ]
