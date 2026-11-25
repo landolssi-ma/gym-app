@@ -29,5 +29,5 @@
 
 ## 4. Verification
 
-- [ ] 4.1 Run `pnpm typecheck` and fix any errors.
-- [ ] 4.2 Run `pnpm test` and confirm all tests pass. No new tests are needed (the UI changes are purely presentational and the API change is covered by existing route-table tests).
+- [x] 4.1 Run `pnpm typecheck` and fix any errors.
+- [x] 4.2 Run `pnpm test` and confirm all tests pass. No new tests are needed (the UI changes are purely presentational and the API change is covered by existing route-table tests).
