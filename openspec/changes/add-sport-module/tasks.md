@@ -25,7 +25,7 @@
 
 ## 5. i18n strings
 
-- [ ] 5.1 Add all `sport.*` keys to `packages/i18n/src/en.json`: page title, tab labels (Programs, Exercise Library, Workout, History), form labels, button labels, empty-state messages, error messages; verify `pnpm typecheck` passes (missing key fails typecheck)
+- [x] 5.1 Add all `sport.*` keys to `packages/i18n/src/en.json`: page title, tab labels (Programs, Exercise Library, Workout, History), form labels, button labels, empty-state messages, error messages; verify `pnpm typecheck` passes (missing key fails typecheck)
 
 ## 6. App — feature directory and services
 
