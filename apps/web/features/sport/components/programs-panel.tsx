@@ -7,18 +7,24 @@ import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@workspace/ui/components/dialog"
-import { DumbbellIcon, PlusIcon, Trash2Icon } from "@workspace/ui/components/icons"
+import { CalendarDaysIcon, ChevronDownIcon, ChevronUpIcon, DumbbellIcon, PencilIcon, PlusIcon, Trash2Icon } from "@workspace/ui/components/icons"
 import { Input } from "@workspace/ui/components/input"
 import { Label } from "@workspace/ui/components/label"
 import { Skeleton } from "@workspace/ui/components/skeleton"
-import { FeatureBoundary } from "@/components/feature-error"
-import { useProgramActions, usePrograms } from "@/features/sport"
-import type { Program } from "@/features/sport"
+
 import { ConfirmDeleteDialog } from "@/components/confirm-delete-dialog"
+import { FeatureBoundary } from "@/components/feature-error"
+import { useProgram, useProgramActions, usePrograms } from "@/features/sport"
+import type { Program } from "@/features/sport"
 
 const MUSCLE_GROUPS = ["Glutes", "Quadriceps", "Hamstrings", "Calves", "Back", "Chest", "Shoulders", "Biceps", "Triceps", "Abs", "Cardio"] as const
+type MuscleGroup = typeof MUSCLE_GROUPS[number]
 
-function ProgramForm({ initial, onSave, onCancel }: { initial?: { name: string; durationWeeks?: number | null }; onSave: (data: { name: string; durationWeeks?: number }) => Promise<void>; onCancel: () => void }) {
+function ProgramForm({ initial, onSave, onCancel }: {
+  initial?: { name: string; durationWeeks?: number | null }
+  onSave: (data: { name: string; durationWeeks?: number }) => Promise<void>
+  onCancel: () => void
+}) {
   const [name, setName] = useState(initial?.name ?? "")
   const [weeks, setWeeks] = useState(initial?.durationWeeks?.toString() ?? "")
   const [pending, setPending] = useState(false)
@@ -49,20 +55,119 @@ function ProgramForm({ initial, onSave, onCancel }: { initial?: { name: string; 
   )
 }
 
-function DayEditor({ programId, onClose }: { programId: string; onClose: () => void }) {
-  const { data } = usePrograms()
-  const program = data.programs.find((p) => p.id === programId)
+type Day = { id: string; name: string; isRest: boolean; muscleGroups: string[]; position: number }
+
+function DayRow({ programId, day, isFirst, isLast, onMove, onEdit }: {
+  programId: string; day: Day; isFirst: boolean; isLast: boolean
+  onMove: (dayId: string, dir: "up" | "down") => Promise<void>
+  onEdit: () => void
+}) {
   const actions = useProgramActions()
+  return (
+    <div className="flex items-center gap-2 rounded-lg border border-border px-3 py-2">
+      <div className="flex flex-col gap-0.5">
+        <Button size="icon" variant="ghost" className="size-5" disabled={isFirst} onClick={() => onMove(day.id, "up")} aria-label={t("sport.programs.reorderUp")}>
+          <ChevronUpIcon className="size-3" />
+        </Button>
+        <Button size="icon" variant="ghost" className="size-5" disabled={isLast} onClick={() => onMove(day.id, "down")} aria-label={t("sport.programs.reorderDown")}>
+          <ChevronDownIcon className="size-3" />
+        </Button>
+      </div>
+      <div className="min-w-0 flex-1">
+        <span className="text-sm font-medium">{day.name}</span>
+        <div className="mt-0.5 flex flex-wrap gap-1">
+          {day.isRest
+            ? <Badge variant="secondary" className="text-xs">{t("sport.programs.restDay")}</Badge>
+            : day.muscleGroups.map((g) => <Badge key={g} variant="secondary" className="text-xs">{g}</Badge>)
+          }
+        </div>
+      </div>
+      <Button size="icon" variant="ghost" className="size-7 shrink-0" onClick={onEdit} aria-label={t("sport.programs.editDay")}>
+        <PencilIcon className="size-3.5" />
+      </Button>
+      <Button size="icon" variant="ghost" className="size-7 shrink-0" onClick={() => actions.removeDay.mutate({ id: programId, dayId: day.id })} aria-label={t("sport.programs.removeDay")}>
+        <Trash2Icon className="size-3.5" />
+      </Button>
+    </div>
+  )
+}
+
+function DayEditRow({ programId, day, onDone }: { programId: string; day: Day; onDone: () => void }) {
+  const actions = useProgramActions()
+  const [name, setName] = useState(day.name)
+  const [isRest, setIsRest] = useState(day.isRest)
+  const [selectedGroups, setSelectedGroups] = useState<string[]>(day.muscleGroups)
+  const [pending, setPending] = useState(false)
+
+  const toggleGroup = (g: string) =>
+    setSelectedGroups((prev) => prev.includes(g) ? prev.filter((x) => x !== g) : [...prev, g])
+
+  async function save() {
+    if (!name.trim()) return
+    setPending(true)
+    await actions.updateDay.mutateAsync({
+      id: programId, dayId: day.id,
+      name: name.trim(), isRest,
+      muscleGroups: (isRest ? [] : selectedGroups) as MuscleGroup[],
+    })
+    setPending(false)
+    onDone()
+  }
+
+  return (
+    <div className="flex flex-col gap-2 rounded-lg border border-primary/40 bg-muted/40 px-3 py-3">
+      <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={isRest} onChange={(e) => setIsRest(e.target.checked)} />
+        {t("sport.programs.restDay")}
+      </label>
+      {!isRest && (
+        <div className="flex flex-wrap gap-1.5">
+          {MUSCLE_GROUPS.map((g) => (
+            <button key={g} type="button" onClick={() => toggleGroup(g)}
+              className={`rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors ${selectedGroups.includes(g) ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/50"}`}>
+              {g}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="flex gap-2">
+        <Button size="sm" onClick={save} disabled={pending || !name.trim()}>{t("sport.programs.saveDay")}</Button>
+        <Button size="sm" variant="ghost" onClick={onDone}>{t("sport.programs.cancel")}</Button>
+      </div>
+    </div>
+  )
+}
+
+function ScheduleDialogContent({ programId }: { programId: string }) {
+  const { data } = useProgram(programId)
+  const actions = useProgramActions()
+  const [editingId, setEditingId] = useState<string | null>(null)
   const [dayName, setDayName] = useState("")
   const [isRest, setIsRest] = useState(false)
   const [selectedGroups, setSelectedGroups] = useState<string[]>([])
 
-  if (!program) return null
+  const days: Day[] = [...((data as { days?: Day[] }).days ?? [])].sort((a, b) => a.position - b.position)
+
+  async function moveDay(dayId: string, dir: "up" | "down") {
+    const idx = days.findIndex((d) => d.id === dayId)
+    const swapIdx = dir === "up" ? idx - 1 : idx + 1
+    if (swapIdx < 0 || swapIdx >= days.length) return
+    const a = days[idx]!
+    const b = days[swapIdx]!
+    await Promise.all([
+      actions.updateDay.mutateAsync({ id: programId, dayId: a.id, position: b.position }),
+      actions.updateDay.mutateAsync({ id: programId, dayId: b.id, position: a.position }),
+    ])
+  }
 
   async function addDay() {
     if (!dayName.trim()) return
-    // selectedGroups values come from the MUSCLE_GROUPS const array; cast is safe
-    await actions.addDay.mutateAsync({ id: programId, name: dayName.trim(), isRest, muscleGroups: (isRest ? [] : selectedGroups) as Parameters<typeof actions.addDay.mutateAsync>[0]["muscleGroups"], position: 0 })
+    await actions.addDay.mutateAsync({
+      id: programId, name: dayName.trim(), isRest,
+      muscleGroups: (isRest ? [] : selectedGroups) as MuscleGroup[],
+      position: days.length,
+    })
     setDayName("")
     setIsRest(false)
     setSelectedGroups([])
@@ -72,24 +177,17 @@ function DayEditor({ programId, onClose }: { programId: string; onClose: () => v
     setSelectedGroups((prev) => prev.includes(g) ? prev.filter((x) => x !== g) : [...prev, g])
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        {((program as unknown as { days?: { id: string; name: string; isRest: boolean; muscleGroups: string[] }[] }).days ?? []).map((day) => (
-          <div key={day.id} className="flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2">
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-medium">{day.name}</span>
-              {day.isRest ? (
-                <Badge variant="secondary">Rest</Badge>
-              ) : day.muscleGroups.map((g) => <Badge key={g} variant="secondary" className="text-xs">{g}</Badge>)}
-            </div>
-            <Button size="sm" variant="ghost" onClick={() => actions.removeDay.mutate({ id: programId, dayId: day.id })}>
-              <Trash2Icon className="size-4" />
-            </Button>
-          </div>
-        ))}
-      </div>
-      <div className="flex flex-col gap-3 rounded-lg border border-dashed border-border p-3">
-        <Input placeholder={t("sport.programs.dayName")} value={dayName} onChange={(e) => setDayName(e.target.value)} />
+    <div className="flex flex-col gap-3 max-h-[60vh] overflow-y-auto pr-1">
+      {!days.length && (
+        <p className="py-4 text-center text-sm text-muted-foreground">{t("sport.programs.noDays")}</p>
+      )}
+      {days.map((day, idx) =>
+        editingId === day.id
+          ? <DayEditRow key={day.id} programId={programId} day={day} onDone={() => setEditingId(null)} />
+          : <DayRow key={day.id} programId={programId} day={day} isFirst={idx === 0} isLast={idx === days.length - 1} onMove={moveDay} onEdit={() => setEditingId(day.id)} />
+      )}
+      <div className="flex flex-col gap-2 rounded-lg border border-dashed border-border p-3">
+        <Input placeholder={t("sport.programs.dayName")} value={dayName} onChange={(e) => setDayName(e.target.value)} maxLength={60} />
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={isRest} onChange={(e) => setIsRest(e.target.checked)} />
           {t("sport.programs.restDay")}
@@ -106,7 +204,6 @@ function DayEditor({ programId, onClose }: { programId: string; onClose: () => v
         )}
         <Button size="sm" onClick={addDay} disabled={!dayName.trim()}>{t("sport.programs.addDay")}</Button>
       </div>
-      <Button variant="outline" onClick={onClose}>{t("sport.programs.cancel")}</Button>
     </div>
   )
 }
@@ -114,13 +211,19 @@ function DayEditor({ programId, onClose }: { programId: string; onClose: () => v
 function ProgramCard({ program }: { program: Program }) {
   const actions = useProgramActions()
   const [editOpen, setEditOpen] = useState(false)
-  const [daysOpen, setDaysOpen] = useState(false)
+  const [scheduleOpen, setScheduleOpen] = useState(false)
+  const dayCount = (program as unknown as { dayCount?: number }).dayCount ?? 0
 
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
-        <CardTitle className="text-base">{program.name}</CardTitle>
-        <div className="flex items-center gap-1">
+        <div className="min-w-0">
+          <CardTitle className="text-base truncate">{program.name}</CardTitle>
+          {program.durationWeeks && (
+            <p className="mt-0.5 text-xs text-muted-foreground">{program.durationWeeks} {t("sport.programs.weeksUnit")}</p>
+          )}
+        </div>
+        <div className="flex items-center gap-1 shrink-0">
           <Button size="sm" variant="ghost" onClick={() => actions.duplicate.mutate(program.id)}>{t("sport.programs.duplicate")}</Button>
           <Dialog open={editOpen} onOpenChange={setEditOpen}>
             <DialogTrigger asChild>
@@ -142,20 +245,29 @@ function ProgramCard({ program }: { program: Program }) {
         </div>
       </CardHeader>
       <CardContent>
-        {program.durationWeeks && <p className="mb-3 text-sm text-muted-foreground">{program.durationWeeks} weeks</p>}
-        <Button size="sm" variant="secondary" onClick={() => setDaysOpen(!daysOpen)} className="mb-3">
-          <CalendarIcon className="mr-1 size-4" />
-          {daysOpen ? "Close schedule" : "Edit schedule"}
-        </Button>
-        {daysOpen && <DayEditor programId={program.id} onClose={() => setDaysOpen(false)} />}
+        <div className="mb-3 flex items-center gap-2">
+          <Badge variant="secondary" className="gap-1 text-xs">
+            <CalendarDaysIcon className="size-3" />
+            {t("sport.programs.daysCount", { count: dayCount })}
+          </Badge>
+        </div>
+        <Dialog open={scheduleOpen} onOpenChange={setScheduleOpen}>
+          <DialogTrigger asChild>
+            <Button size="sm" variant="secondary">
+              <CalendarDaysIcon className="mr-1.5 size-4" />
+              {t("sport.programs.editSchedule")}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-lg">
+            <DialogHeader><DialogTitle>{program.name}</DialogTitle></DialogHeader>
+            <Suspense fallback={<div className="space-y-2">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-12 rounded-lg" />)}</div>}>
+              <ScheduleDialogContent programId={program.id} />
+            </Suspense>
+          </DialogContent>
+        </Dialog>
       </CardContent>
     </Card>
   )
-}
-
-// shortcut: CalendarIcon inline to avoid a separate import overhead
-function CalendarIcon({ className }: { className?: string }) {
-  return <DumbbellIcon className={className} />
 }
 
 function ProgramsList() {
