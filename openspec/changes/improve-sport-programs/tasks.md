@@ -6,7 +6,7 @@
 
 ## 2. i18n — Add missing keys
 
-- [ ] 2.1 Add the following keys under `sport.programs` in `packages/i18n/src/en.json`: `weeksUnit` ("weeks"), `editSchedule` ("Edit schedule"), `daysCount` ("{count, plural, one {# day} other {# days}}"), `noDays` ("No days yet"), `reorderUp` ("Move up"), `reorderDown` ("Move down"), `editDay` ("Edit"), `saveDay` ("Save changes"). Keep the existing keys unchanged.
+- [x] 2.1 Add the following keys under `sport.programs` in `packages/i18n/src/en.json`: `weeksUnit` ("weeks"), `editSchedule` ("Edit schedule"), `daysCount` ("{count, plural, one {# day} other {# days}}"), `noDays` ("No days yet"), `reorderUp` ("Move up"), `reorderDown` ("Move down"), `editDay` ("Edit"), `saveDay` ("Save changes"). Keep the existing keys unchanged.
 
 ## 3. UI — Rewrite `programs-panel.tsx`
 

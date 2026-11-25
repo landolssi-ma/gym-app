@@ -580,7 +580,15 @@
       "dayName": "Day name",
       "muscleGroups": "Muscle groups",
       "restDay": "Rest day",
-      "removeDay": "Remove day"
+      "removeDay": "Remove day",
+      "weeksUnit": "weeks",
+      "editSchedule": "Edit schedule",
+      "daysCount": "{count, plural, one {# day} other {# days}}",
+      "noDays": "No days yet",
+      "reorderUp": "Move up",
+      "reorderDown": "Move down",
+      "editDay": "Edit",
+      "saveDay": "Save changes"
     },
     "exercises": {
       "empty": "No exercises found.",
