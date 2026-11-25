@@ -29,8 +29,8 @@
 
 ## 6. App — feature directory and services
 
-- [ ] 6.1 Create `apps/web/features/sport/` with `index.ts`, `services.ts` (typed `hc` calls for all sport endpoints), `hooks.ts` (TanStack Query hooks for each service), and an `index.ts` barrel; verify `pnpm typecheck` passes in `apps/web`
-- [ ] 6.2 Add a sport nav item to `apps/web/config/nav.ts` with the appropriate icon and label `t("sport.navLabel")`; verify the item appears in the sidebar after a dev server restart
+- [x] 6.1 Create `apps/web/features/sport/` with `index.ts`, `services.ts` (typed `hc` calls for all sport endpoints), `hooks.ts` (TanStack Query hooks for each service), and an `index.ts` barrel; verify `pnpm typecheck` passes in `apps/web`
+- [x] 6.2 Add a sport nav item to `apps/web/config/nav.ts` with the appropriate icon and label `t("sport.navLabel")`; verify the item appears in the sidebar after a dev server restart
 
 ## 7. App — program management UI
 

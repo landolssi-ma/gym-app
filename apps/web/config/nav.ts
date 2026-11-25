@@ -1,5 +1,5 @@
 import type { Messages } from "@workspace/i18n"
-import { FlameIcon, LayoutDashboardIcon, SettingsIcon, ShieldIcon, UserIcon } from "@workspace/ui/components/icons"
+import { DumbbellIcon, FlameIcon, LayoutDashboardIcon, SettingsIcon, ShieldIcon, UserIcon } from "@workspace/ui/components/icons"
 
 export type NavItem = {
   href: string
@@ -11,6 +11,7 @@ export type NavItem = {
 export const NAV: NavItem[] = [
   { href: "/dashboard", label: "nav.dashboard", Icon: LayoutDashboardIcon },
   { href: "/nutrition", label: "nav.nutrition", Icon: FlameIcon },
+  { href: "/sport", label: "nav.sport", Icon: DumbbellIcon },
 ]
 
 // The user menu, and the settings block of the mobile sheet.
