@@ -4,7 +4,7 @@
 
 - [x] 1.1 Add `packages/db/src/schema/sport.ts` with tables `sport_programs` (id, user_id, name, duration_weeks, created_at, updated_at), `sport_program_days` (id, program_id, name, is_rest, muscle_groups text[], position), `sport_exercises` (id, user_id nullable, name, muscle_group, secondary_muscles text[], difficulty, default_sets, default_reps, default_rest_seconds, equipment, demo_url, is_custom, created_at), `sport_sessions` (id, user_id, program_day_id nullable, status, started_at, completed_at), `sport_session_sets` (id, session_id, exercise_id nullable, exercise_name_snapshot, weight_kg, reps, note, set_index); verify `pnpm db:generate` produces a migration with all five tables
 - [x] 1.2 Export the new tables from `packages/db/src/schema/index.ts` and verify `pnpm typecheck` passes in `packages/db`
-- [ ] 1.3 Add built-in exercises (one per muscle group as a minimum set) to `tooling/scripts/seed.ts` with `user_id = NULL`; verify `pnpm db:seed` runs without error and the exercises appear in the database
+- [x] 1.3 Add built-in exercises (one per muscle group as a minimum set) to `tooling/scripts/seed.ts` with `user_id = NULL`; verify `pnpm db:seed` runs without error and the exercises appear in the database
 
 ## 2. API — programs routes
 
