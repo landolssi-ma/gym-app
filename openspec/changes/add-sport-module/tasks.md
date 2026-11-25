@@ -44,21 +44,21 @@
 
 ## 9. App — workout execution UI
 
-- [ ] 9.1 Create `apps/web/features/sport/components/workout-panel.tsx` with program-day selector, exercise list, per-set checkboxes with weight/reps/note inputs, and a Start/Complete/Discard session flow; verify session creation and set logging call the correct service methods
-- [ ] 9.2 Add a client-side rest timer (plain `setInterval`, countdown from exercise's `default_rest_seconds`) to the workout panel; verify the timer starts after a set is checked off and can be reset
+- [x] 9.1 Create `apps/web/features/sport/components/workout-panel.tsx` with program-day selector, exercise list, per-set checkboxes with weight/reps/note inputs, and a Start/Complete/Discard session flow; verify session creation and set logging call the correct service methods
+- [x] 9.2 Add a client-side rest timer (plain `setInterval`, countdown from exercise's `default_rest_seconds`) to the workout panel; verify the timer starts after a set is checked off and can be reset
 
 ## 10. App — history and progression UI
 
-- [ ] 10.1 Create `apps/web/features/sport/components/history-panel.tsx` with a completed-session list and an exercise-selector that shows per-exercise weight/reps history table; display the personal record prominently; verify the history loads from the API and shows the correct PR
+- [x] 10.1 Create `apps/web/features/sport/components/history-panel.tsx` with a completed-session list and an exercise-selector that shows per-exercise weight/reps history table; display the personal record prominently; verify the history loads from the API and shows the correct PR
 
 ## 11. App — sport page
 
-- [ ] 11.1 Create `apps/web/app/(app)/(shell)/sport/page.tsx` using `AppShell` with four tabs (Programs, Exercise Library, Workout, History) each rendering the corresponding panel component; verify the page loads at `/sport` with no console errors and all four tabs are navigable
+- [x] 11.1 Create `apps/web/app/(app)/(shell)/sport/page.tsx` using `AppShell` with four tabs (Programs, Exercise Library, Workout, History) each rendering the corresponding panel component; verify the page loads at `/sport` with no console errors and all four tabs are navigable
 
 ## 12. Integration verification
 
-- [ ] 12.1 Run `pnpm lint` and `pnpm typecheck` across the monorepo; verify both pass with no new errors
-- [ ] 12.2 Run `pnpm test` and confirm the route-table test covers every new sport route and no existing test is broken
+- [x] 12.1 Run `pnpm lint` and `pnpm typecheck` across the monorepo; verify both pass with no new errors
+- [x] 12.2 Run `pnpm test` and confirm the route-table test covers every new sport route and no existing test is broken
 
 ## Workflow follow-up
 

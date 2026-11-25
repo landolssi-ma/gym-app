@@ -598,6 +598,7 @@
     "exercises.deleteTitle": "Delete this exercise?",
     "exercises.deleteBody": "This custom exercise will be removed.",
     "exercises.customBadge": "Custom",
+    "workout.freeSession": "Free session",
     "workout.selectProgram": "Select a program",
     "workout.selectDay": "Select a training day",
     "workout.start": "Start workout",
