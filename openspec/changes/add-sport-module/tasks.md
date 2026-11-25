@@ -19,9 +19,9 @@
 
 ## 4. API — sessions and history routes
 
-- [ ] 4.1 Create `packages/api/src/routes/sport/sessions.ts` with `POST /api/sport/sessions` (start, creates `in_progress` session), `POST /api/sport/sessions/:id/sets` (log a set, 409 if session is `completed`), `POST /api/sport/sessions/:id/complete`, `DELETE /api/sport/sessions/:id` (discard in-progress only); verify completed-session mutation returns 409
-- [ ] 4.2 Create `packages/api/src/routes/sport/history.ts` with `GET /api/sport/history/sessions` (completed sessions, reverse chron) and `GET /api/sport/history/exercises/:exerciseId` (all logged sets + PR); verify cross-account isolation returns only the requesting user's data
-- [ ] 4.3 Mount both routers, add routes to `route-table.test.ts`; verify `pnpm test` passes
+- [x] 4.1 Create `packages/api/src/routes/sport/sessions.ts` with `POST /api/sport/sessions` (start, creates `in_progress` session), `POST /api/sport/sessions/:id/sets` (log a set, 409 if session is `completed`), `POST /api/sport/sessions/:id/complete`, `DELETE /api/sport/sessions/:id` (discard in-progress only); verify completed-session mutation returns 409
+- [x] 4.2 Create `packages/api/src/routes/sport/history.ts` with `GET /api/sport/history/sessions` (completed sessions, reverse chron) and `GET /api/sport/history/exercises/:exerciseId` (all logged sets + PR); verify cross-account isolation returns only the requesting user's data
+- [x] 4.3 Mount both routers, add routes to `route-table.test.ts`; verify `pnpm test` passes
 
 ## 5. i18n strings
 
