@@ -39,8 +39,8 @@
 
 ## 8. App — exercise library UI
 
-- [ ] 8.1 Create `apps/web/features/sport/components/exercise-library.tsx` with muscle-group filter tabs, exercise card grid, and exercise detail sheet; verify built-in exercises load and filter correctly
-- [ ] 8.2 Add create/edit/delete flows for custom exercises within `exercise-library.tsx`; verify that built-in exercises show no edit/delete controls
+- [x] 8.1 Create `apps/web/features/sport/components/exercise-library.tsx` with muscle-group filter tabs, exercise card grid, and exercise detail sheet; verify built-in exercises load and filter correctly
+- [x] 8.2 Add create/edit/delete flows for custom exercises within `exercise-library.tsx`; verify that built-in exercises show no edit/delete controls
 
 ## 9. App — workout execution UI
 
