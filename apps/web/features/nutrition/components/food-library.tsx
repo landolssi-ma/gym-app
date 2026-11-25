@@ -8,7 +8,7 @@ import { Button } from "@workspace/ui/components/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card"
 import { Input } from "@workspace/ui/components/input"
 import { Label } from "@workspace/ui/components/label"
-import { PlusIcon, SearchIcon, Trash2Icon } from "@workspace/ui/components/icons"
+import { PlusIcon, SearchIcon } from "@workspace/ui/components/icons"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@workspace/ui/components/select"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 
@@ -124,7 +124,7 @@ function FoodList({ query }: { query: string }) {
           </div>
           {food.userId && (
             <ConfirmDeleteDialog
-              trigger={<Trash2Icon className="size-4" />}
+              trigger={t("nutrition.deleteFood")}
               title={t("nutrition.deleteFoodTitle")}
               body={t("nutrition.deleteFoodBody")}
               confirmLabel={t("nutrition.deleteFood")}
