@@ -8,9 +8,9 @@
 
 ## 2. API — programs routes
 
-- [ ] 2.1 Create `packages/api/src/routes/sport/programs.ts` with `GET /api/sport/programs` (list user's programs), `POST /api/sport/programs` (create), `GET /api/sport/programs/:id` (read with days), `PATCH /api/sport/programs/:id` (update name/duration), `DELETE /api/sport/programs/:id` (delete with cascade), `POST /api/sport/programs/:id/duplicate`; each route runs `requireUser` and scopes all queries to `c.var.userId`; verify cross-account requests return 404
-- [ ] 2.2 Add `GET /api/sport/programs/:id/days`, `POST /api/sport/programs/:id/days`, `PATCH /api/sport/programs/:id/days/:dayId`, `DELETE /api/sport/programs/:id/days/:dayId` to the same router; verify day mutations on another user's program return 404
-- [ ] 2.3 Mount the programs router on the Hono app in `packages/api/src/index.ts`; add `GET /api/sport/programs` and all sport routes to `route-table.test.ts`; verify `pnpm test` passes
+- [x] 2.1 Create `packages/api/src/routes/sport/programs.ts` with `GET /api/sport/programs` (list user's programs), `POST /api/sport/programs` (create), `GET /api/sport/programs/:id` (read with days), `PATCH /api/sport/programs/:id` (update name/duration), `DELETE /api/sport/programs/:id` (delete with cascade), `POST /api/sport/programs/:id/duplicate`; each route runs `requireUser` and scopes all queries to `c.var.userId`; verify cross-account requests return 404
+- [x] 2.2 Add `GET /api/sport/programs/:id/days`, `POST /api/sport/programs/:id/days`, `PATCH /api/sport/programs/:id/days/:dayId`, `DELETE /api/sport/programs/:id/days/:dayId` to the same router; verify day mutations on another user's program return 404
+- [x] 2.3 Mount the programs router on the Hono app in `packages/api/src/index.ts`; add `GET /api/sport/programs` and all sport routes to `route-table.test.ts`; verify `pnpm test` passes
 
 ## 3. API — exercises routes
 

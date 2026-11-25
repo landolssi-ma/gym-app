@@ -5,7 +5,7 @@ import * as schema from "./schema"
 
 export * from "./schema"
 // Query operators re-exported so consumers need no direct drizzle-orm dependency.
-export { and, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, lt, ne, or, sql } from "drizzle-orm"
+export { and, asc, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, lt, max, ne, or, sql } from "drizzle-orm"
 
 export type Db = NodePgDatabase<typeof schema>
 
