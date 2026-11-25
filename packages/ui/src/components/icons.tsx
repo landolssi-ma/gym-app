@@ -34,7 +34,7 @@ export {
 } from "lucide-react"
 export { MenuIcon } from "lucide-react"
 export { ZapIcon, ArrowLeftIcon } from "lucide-react"
-export { DumbbellIcon, DropletIcon, TargetIcon, CalendarDaysIcon, FlameIcon, ChevronRightIcon, TimerIcon, TrophyIcon, HistoryIcon } from "lucide-react"
+export { DumbbellIcon, DropletIcon, TargetIcon, CalendarDaysIcon, ChevronRightIcon, TimerIcon, TrophyIcon, HistoryIcon } from "lucide-react"
 export { RefreshCwIcon } from "lucide-react"
 export { TargetIcon, CalendarDaysIcon } from "lucide-react"
 export { BadgeCheckIcon, BookOpenIcon, ChartColumnIcon, HandshakeIcon, LeafIcon, ListOrderedIcon, MessageSquareQuoteIcon, NewspaperIcon, PanelTopIcon, ShoppingBagIcon } from "lucide-react"

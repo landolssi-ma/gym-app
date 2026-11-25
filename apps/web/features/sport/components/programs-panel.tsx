@@ -61,7 +61,8 @@ function DayEditor({ programId, onClose }: { programId: string; onClose: () => v
 
   async function addDay() {
     if (!dayName.trim()) return
-    await actions.addDay.mutateAsync({ id: programId, name: dayName.trim(), isRest, muscleGroups: isRest ? [] : selectedGroups, position: 0 })
+    // selectedGroups values come from the MUSCLE_GROUPS const array; cast is safe
+    await actions.addDay.mutateAsync({ id: programId, name: dayName.trim(), isRest, muscleGroups: (isRest ? [] : selectedGroups) as Parameters<typeof actions.addDay.mutateAsync>[0]["muscleGroups"], position: 0 })
     setDayName("")
     setIsRest(false)
     setSelectedGroups([])
@@ -79,7 +80,7 @@ function DayEditor({ programId, onClose }: { programId: string; onClose: () => v
               <span className="text-sm font-medium">{day.name}</span>
               {day.isRest ? (
                 <Badge variant="secondary">Rest</Badge>
-              ) : day.muscleGroups.map((g) => <Badge key={g} variant="outline" className="text-xs">{g}</Badge>)}
+              ) : day.muscleGroups.map((g) => <Badge key={g} variant="secondary" className="text-xs">{g}</Badge>)}
             </div>
             <Button size="sm" variant="ghost" onClick={() => actions.removeDay.mutate({ id: programId, dayId: day.id })}>
               <Trash2Icon className="size-4" />

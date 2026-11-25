@@ -19,9 +19,9 @@ export const duplicateProgram = (api: Client, id: string) => api.api.sport.progr
 
 // Program days
 export const listProgramDays = (api: Client, id: string) => api.api.sport.programs[":id"].days.$get({ param: { id } }).then(checked)
-export const createProgramDay = (api: Client, id: string, json: { name: string; isRest?: boolean; muscleGroups?: string[]; position?: number }) =>
+export const createProgramDay = (api: Client, id: string, json: Parameters<Client["api"]["sport"]["programs"][":id"]["days"]["$post"]>[0]["json"]) =>
   api.api.sport.programs[":id"].days.$post({ param: { id }, json }).then(checked)
-export const updateProgramDay = (api: Client, id: string, dayId: string, json: { name?: string; isRest?: boolean; muscleGroups?: string[]; position?: number }) =>
+export const updateProgramDay = (api: Client, id: string, dayId: string, json: Parameters<Client["api"]["sport"]["programs"][":id"]["days"][":dayId"]["$patch"]>[0]["json"]) =>
   api.api.sport.programs[":id"].days[":dayId"].$patch({ param: { id, dayId }, json }).then(checked)
 export const deleteProgramDay = (api: Client, id: string, dayId: string) =>
   api.api.sport.programs[":id"].days[":dayId"].$delete({ param: { id, dayId } }).then(checked)
@@ -36,7 +36,7 @@ export const deleteExercise = (api: Client, id: string) => api.api.sport.exercis
 
 // Sessions
 export const startSession = (api: Client, json: { programDayId?: string }) => api.api.sport.sessions.$post({ json }).then(checked)
-export const logSet = (api: Client, id: string, json: { exerciseId?: string; exerciseNameSnapshot: string; weightKg?: number; reps: number; note?: string; setIndex?: number }) =>
+export const logSet = (api: Client, id: string, json: Parameters<Client["api"]["sport"]["sessions"][":id"]["sets"]["$post"]>[0]["json"]) =>
   api.api.sport.sessions[":id"].sets.$post({ param: { id }, json }).then(checked)
 export const completeSession = (api: Client, id: string) => api.api.sport.sessions[":id"].complete.$post({ param: { id } }).then(checked)
 export const discardSession = (api: Client, id: string) => api.api.sport.sessions[":id"].$delete({ param: { id } }).then(checked)

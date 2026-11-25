@@ -107,12 +107,12 @@ function ExerciseDetail({ exercise, onClose, onEdit, onDelete }: { exercise: Exe
       <div className="flex flex-wrap gap-2">
         <Badge>{exercise.muscleGroup}</Badge>
         <Badge variant="secondary">{exercise.difficulty}</Badge>
-        {exercise.isCustom && <Badge variant="outline">{t("sport.exercises.customBadge")}</Badge>}
+        {exercise.isCustom && <Badge variant="secondary">{t("sport.exercises.customBadge")}</Badge>}
       </div>
       {exercise.secondaryMuscles.length > 0 && (
         <div>
           <p className="mb-1.5 text-xs font-medium text-muted-foreground">{t("sport.exercises.secondaryLabel")}</p>
-          <div className="flex flex-wrap gap-1">{exercise.secondaryMuscles.map((m) => <Badge key={m} variant="outline" className="text-xs">{m}</Badge>)}</div>
+          <div className="flex flex-wrap gap-1">{exercise.secondaryMuscles.map((m) => <Badge key={m} variant="secondary" className="text-xs">{m}</Badge>)}</div>
         </div>
       )}
       <div className="grid grid-cols-3 gap-3 rounded-lg bg-muted p-3 text-center">
@@ -173,7 +173,7 @@ function ExerciseGrid({ group }: { group?: string }) {
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center justify-between gap-2 text-sm">
                 <span>{ex.name}</span>
-                {ex.isCustom && <Badge variant="outline" className="text-xs">{t("sport.exercises.customBadge")}</Badge>}
+                {ex.isCustom && <Badge variant="secondary" className="text-xs">{t("sport.exercises.customBadge")}</Badge>}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -210,7 +210,7 @@ function ExerciseGrid({ group }: { group?: string }) {
           <DialogHeader><DialogTitle>{t("sport.exercises.edit")}</DialogTitle></DialogHeader>
           {editing && (
             <ExerciseForm
-              initial={editing}
+              initial={{ ...editing, demoUrl: editing.demoUrl ?? undefined }}
               onSave={async (data) => { await actions.update.mutateAsync({ id: editing.id, ...data } as Parameters<typeof actions.update.mutateAsync>[0]); setEditing(null) }}
               onCancel={() => setEditing(null)}
             />
