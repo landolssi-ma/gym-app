@@ -9,7 +9,7 @@ allowBuilds:
   unrs-resolver: true
   msw: false
   protobufjs: false
-  workerd: true
+  workerd: false
 
 catalog:
   react: 19.3.0
@@ -24,5 +24,3 @@ catalog:
 
 minimumReleaseAgeExclude:
   - inngest@4.24.0
-  - react-server-dom-webpack@19.3.1
-  - vinext@1.2.0

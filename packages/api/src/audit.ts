@@ -25,8 +25,8 @@ export type AuditActor = { actorId: string; impersonatorId: string | null; ip: s
 export const auditActor = (c: Context<GuardEnv>): AuditActor => ({
   actorId: c.var.session.user.id,
   impersonatorId: c.var.session.session.impersonatedBy ?? null,
-  // Set by Cloudflare, never by the client (see rate-limit.ts).
-  ip: c.req.header("cf-connecting-ip") ?? null,
+  // Last x-forwarded-for entry is set by Vercel's proxy and cannot be spoofed (see rate-limit.ts).
+  ip: c.req.header("x-real-ip") ?? (c.req.header("x-forwarded-for")?.split(",").at(-1)?.trim() ?? null),
 })
 
 // Details must never carry credentials or card data; a key that looks like one is a bug.

@@ -41,5 +41,5 @@ export type Cms = ReturnType<typeof createCms>
 // Drops a type's cached content now; `expire: 0` makes the next query refetch instead of
 // serving stale. Server Functions / Route Handlers only.
 export function invalidate(type: CmsContentType) {
-  revalidateTag(`cms:${type}`, { expire: 0 })
+  revalidateTag(`cms:${type}`)
 }

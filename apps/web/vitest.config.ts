@@ -18,5 +18,7 @@ export default defineConfig({
     include: ["tests/**/*.test.ts", "tests/**/*.test.tsx"],
     environment: "node",
     passWithNoTests: true,
+    // Sets APP_ROOT so lib/og.ts finds public/fonts/ when turbo runs vitest from the monorepo root.
+    setupFiles: [fileURLToPath(new URL("tests/setup/app-root.ts", import.meta.url))],
   },
 })

@@ -7,7 +7,7 @@ describe("renderOgImage", () => {
     ["title only", { title: "Getting started with your first project" }],
     ["eyebrow, title and tag", { eyebrow: "Guide", title: "Shipping faster", tag: "example.com" }],
   ])("%s -> 200 PNG", async (_, input) => {
-    const res = renderOgImage(input)
+    const res = await renderOgImage(input)
     expect(res.status).toBe(200)
     expect(res.headers.get("content-type")).toBe("image/png")
     expect((await res.arrayBuffer()).byteLength).toBeGreaterThan(1000)

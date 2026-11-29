@@ -1,12 +1,4 @@
-import fs from "node:fs"
-import { fileURLToPath } from "node:url"
 import { ImageResponse } from "next/og"
-
-// vinext's og-inline-fetch-assets plugin rewrites exactly this `fs.readFileSync(fileURLToPath(new
-// URL(...)))` form (member call, not a bare readFileSync import) into an inline base64 literal at
-// build time, so it works inside the Worker. fetch(new URL(...)) is the other supported form, but
-// Node's fetch can't read file: URLs, which breaks it under Vitest.
-const heading = fs.readFileSync(fileURLToPath(new URL("./assets/SpaceGrotesk-Bold.ttf", import.meta.url)))
 
 // Satori can't read CSS variables: these mirror packages/ui globals.css tokens
 // (--background, --foreground, --muted-foreground, --brand). Keep them in sync.
@@ -14,9 +6,24 @@ const TOKENS = { background: "#faf8f4", foreground: "#111714", muted: "#4a544f",
 
 export const OG_SIZE = { width: 1200, height: 630 }
 
-export type OgImageInput = { eyebrow?: string; title: string; tag?: string }
+export type OgImageInput = { eyebrow?: string; title: string; tag?: string; fontData?: ArrayBuffer }
 
-export function renderOgImage({ eyebrow, title, tag }: OgImageInput) {
+// Fallback for dev / test environments (Node.js, real import.meta.url).
+// In production Next.js builds, the caller (apps/web/lib/og.ts) always passes fontData loaded
+// from public/fonts/ — this avoids fetch() on a webpack-produced relative URL that Node.js
+// can't resolve during static prerendering.
+function loadFont(): ArrayBuffer {
+  // Not `new URL('./...', import.meta.url)`: that pattern is transformed by webpack to a relative
+  // asset path string, breaking fetch() in Node.js (no server base URL to resolve against).
+  const { readFileSync } = require("fs") as typeof import("fs")
+  const { dirname, join } = require("path") as typeof import("path")
+  const { fileURLToPath } = require("url") as typeof import("url")
+  const buf = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "assets/SpaceGrotesk-Bold.ttf"))
+  return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer
+}
+
+export async function renderOgImage({ eyebrow, title, tag, fontData }: OgImageInput) {
+  const heading = fontData ?? loadFont()
   return new ImageResponse(
     (
       <div

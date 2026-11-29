@@ -123,6 +123,6 @@ describe("requests", () => {
 describe("invalidate", () => {
   test.each(Object.keys(CMS_REVALIDATE) as (keyof typeof CMS_REVALIDATE)[])("%s", (type) => {
     invalidate(type)
-    expect(revalidateTag).toHaveBeenLastCalledWith(`cms:${type}`, { expire: 0 })
+    expect(revalidateTag).toHaveBeenLastCalledWith(`cms:${type}`)
   })
 })

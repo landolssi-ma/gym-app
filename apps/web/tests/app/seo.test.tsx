@@ -42,7 +42,7 @@ describe("page metadata", () => {
 
 describe("OG images", () => {
   it("render a PNG for a page and for a blog post", async () => {
-    for (const res of [HomeImage(), await PostImage({ params: Promise.resolve({ slug: CMS.articles[0]!.slug }) })]) {
+    for (const res of [await HomeImage(), await PostImage({ params: Promise.resolve({ slug: CMS.articles[0]!.slug }) })]) {
       expect(res.headers.get("content-type")).toBe("image/png")
       expect((await res.arrayBuffer()).byteLength).toBeGreaterThan(1000)
     }

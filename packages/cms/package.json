@@ -16,13 +16,13 @@
     "@workspace/typescript-config": "workspace:*",
     "eslint": "^10",
     "typescript": "catalog:",
-    "next": "16.4.0"
+    "next": "^15.3.4"
   },
   "dependencies": {
     "basehub": "9.6.0",
     "zod": "catalog:"
   },
   "peerDependencies": {
-    "next": "16.4.0"
+    "next": "^15.0.0"
   }
 }

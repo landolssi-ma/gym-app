@@ -1,13 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-const env: Record<string, unknown> = {}
-vi.mock("cloudflare:workers", () => ({ env }))
-
 const valid = {
   APP_ORIGIN: "https://app.test",
   SMOKE_TOKEN: "test-smoke-token-0001",
   RATE_LIMIT_SALT: "test-rate-limit-salt-0001",
-  HYPERDRIVE: { connectionString: "postgres://test" },
+  DATABASE_URL: "postgres://test",
   S3_ENDPOINT: "https://s3.test",
   S3_ACCESS_KEY_ID: "test",
   S3_SECRET_ACCESS_KEY: "test",
@@ -23,15 +20,21 @@ const valid = {
   CMS_API_URL: "https://cms.test/graphql",
 }
 
-async function load(extra: Record<string, string>) {
-  for (const k of Object.keys(env)) delete env[k]
-  Object.assign(env, valid, extra)
+// Set process.env keys before each load, reset modules so the cached _config is cleared.
+async function load(extra: Record<string, string | undefined>) {
+  const keys = Object.keys(valid)
+  for (const k of keys) delete process.env[k]
+  Object.assign(process.env, valid, extra)
   vi.resetModules()
   return (await import("../../lib/config")).getConfig
 }
-const loadPublic = async (extra: Record<string, string>) => (await load(extra), (await import("../../lib/config")).getPublicConfig())
+const loadPublic = async (extra: Record<string, string | undefined>) =>
+  (await load(extra), (await import("../../lib/config")).getPublicConfig())
 
-afterEach(() => vi.resetModules())
+afterEach(() => {
+  vi.resetModules()
+  for (const k of Object.keys(valid)) delete process.env[k]
+})
 
 describe("getConfig", () => {
   it("turns Google off instead of throwing on blank values", async () => {
@@ -50,7 +53,7 @@ describe("getConfig", () => {
     expect(getConfig).toThrow("APP_ORIGIN")
   })
 
-  it("parses once and reuses the result for the same env", async () => {
+  it("parses once and reuses the result across calls", async () => {
     const getConfig = await load({})
     expect(getConfig()).toBe(getConfig())
   })

@@ -7,7 +7,7 @@ const valid = {
   APP_ORIGIN: "https://app.test",
   SMOKE_TOKEN: "test-smoke-token-0001",
   RATE_LIMIT_SALT: "test-rate-limit-salt-0001",
-  HYPERDRIVE: { connectionString: "postgres://test" },
+  DATABASE_URL: "postgres://test",
   S3_ENDPOINT: "https://s3.test",
   S3_ACCESS_KEY_ID: "test",
   S3_SECRET_ACCESS_KEY: "test",
@@ -44,7 +44,7 @@ describe("parseApiEnv", () => {
 
   test("a missing BETTER_AUTH_SECRET names the key, never a secret value", () => {
     const { BETTER_AUTH_SECRET: _omit, ...rest } = valid
-    const message = configError({ ...rest, HYPERDRIVE: { connectionString: "postgres://secret-value" }, S3_SECRET_ACCESS_KEY: "s3-secret-value" })
+    const message = configError({ ...rest, DATABASE_URL: "postgres://secret-value", S3_SECRET_ACCESS_KEY: "s3-secret-value" })
     expect(message).toContain("BETTER_AUTH_SECRET: is missing")
     expect(message).not.toContain("secret-value")
   })
@@ -128,7 +128,7 @@ describe("createApiHandler", () => {
 
   test("invalid config throws naming the key, never a secret value", () => {
     const { BETTER_AUTH_SECRET: _omit, ...rest } = valid
-    expect(() => createApiHandler({ ...rest, HYPERDRIVE: { connectionString: "postgres://secret-value" } }, opts())).toThrow(/BETTER_AUTH_SECRET: is missing$/)
+    expect(() => createApiHandler({ ...rest, DATABASE_URL: "postgres://secret-value" }, opts())).toThrow(/BETTER_AUTH_SECRET: is missing$/)
   })
 
   test("two requests close their per-request deps through waitUntil twice", async () => {

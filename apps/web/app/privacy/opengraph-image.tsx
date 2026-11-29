@@ -7,6 +7,6 @@ export const size = OG_SIZE
 export const contentType = "image/png"
 export const alt = t("legal.privacyHeading")
 
-export default function Image() {
+export default async function Image() {
   return ogImage({ title: t("legal.privacyHeading") })
 }

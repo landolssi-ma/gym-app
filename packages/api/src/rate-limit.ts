@@ -26,9 +26,14 @@ export async function checkAndIncrementRateLimit(
   return { ok: !!row && row.count <= input.limit }
 }
 
-// cf-connecting-ip is set by Cloudflare and cannot be spoofed by the client; x-forwarded-for can.
+// x-real-ip is set by Vercel. x-forwarded-for may contain a chain; take the last value which is
+// the one added by Vercel's own proxy and cannot be spoofed by the client.
 export function clientIp(c: Context): string {
-  return c.req.header("cf-connecting-ip") ?? "unknown"
+  const realIp = c.req.header("x-real-ip")
+  if (realIp) return realIp
+  const forwarded = c.req.header("x-forwarded-for")
+  if (forwarded) return forwarded.split(",").at(-1)!.trim()
+  return "unknown"
 }
 
 async function hashIp(ip: string, salt: string): Promise<string> {

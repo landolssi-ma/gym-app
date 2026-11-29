@@ -23,8 +23,8 @@ export const ApiEnvKeys = z.object({
   SMOKE_TOKEN: z.string().min(16),
   // Hashes client IPs before they are stored as rate limit subjects.
   RATE_LIMIT_SALT: z.string().min(16),
-  // Hyperdrive binding, not DATABASE_URL: DATABASE_URL is for drizzle-kit and scripts only.
-  HYPERDRIVE: z.object({ connectionString: z.string().min(1) }),
+  // Direct Neon connection string (use the pooled URL from the Neon dashboard for serverless).
+  DATABASE_URL: z.string().min(1),
   S3_ENDPOINT: z.url(),
   S3_ACCESS_KEY_ID: secret,
   S3_SECRET_ACCESS_KEY: secret,
@@ -99,7 +99,7 @@ export type HandlerOptions = { waitUntil: Deps["waitUntil"]; site: SiteConfig }
 // Composition root: the only place packages/api builds Deps. Per request -- no module-level pool,
 // no module-level provider instance.
 export function createDeps(c: ApiEnv, opts: HandlerOptions): Deps {
-  const { db, end } = createDb(c.HYPERDRIVE.connectionString)
+  const { db, end } = createDb(c.DATABASE_URL)
   const log = createLog({ requestId: crypto.randomUUID() })
   const { site } = opts
   const mail = createMail({

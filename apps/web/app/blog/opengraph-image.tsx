@@ -7,6 +7,6 @@ export const size = OG_SIZE
 export const contentType = "image/png"
 export const alt = t("blogPage.heading")
 
-export default function Image() {
+export default async function Image() {
   return ogImage({ title: t("blogPage.heading") })
 }

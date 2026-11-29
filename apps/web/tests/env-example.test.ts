@@ -6,8 +6,8 @@ import { ApiEnvKeys } from "@workspace/api/bootstrap"
 
 const example = readFileSync(new URL("../.env.example", import.meta.url), "utf8")
 const listed = new Set([...example.matchAll(/^([A-Z0-9_]+)=/gm)].map((m) => m[1]))
-// Bindings come from wrangler.jsonc, not .env; locally each is emulated by its own env key.
-const BINDING_STAND_INS: Record<string, string> = { HYPERDRIVE: "CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE" }
+// No Cloudflare bindings remain; every key is a plain env var.
+const BINDING_STAND_INS: Record<string, string> = {}
 
 describe(".env.example", () => {
   it("lists every variable the config schema reads", () => {
