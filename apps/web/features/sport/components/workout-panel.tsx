@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { Suspense, useCallback, useEffect, useRef, useState } from "react"
 
 import { t } from "@workspace/i18n"
 import { Badge } from "@workspace/ui/components/badge"
@@ -11,7 +11,7 @@ import { Input } from "@workspace/ui/components/input"
 import { Label } from "@workspace/ui/components/label"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import { FeatureBoundary } from "@/components/feature-error"
-import { useExercises, usePrograms, useSessionActions } from "@/features/sport"
+import { useExercises, useProgram, usePrograms, useSessionActions } from "@/features/sport"
 import type { Exercise, Program } from "@/features/sport"
 
 type SessionSet = { exerciseId?: string; exerciseNameSnapshot: string; weightKg?: number; reps: number; note?: string; setIndex: number }
@@ -143,7 +143,27 @@ function ActiveSession({ sessionId, dayExercises, onComplete, onDiscard }: { ses
   )
 }
 
-type ProgramWithDays = Program & { days?: { id: string; name: string; isRest: boolean; muscleGroups: string[] }[] }
+type ProgramDay = { id: string; name: string; isRest: boolean; muscleGroups: string[]; exerciseIds: string[] }
+
+function ProgramDaySelect({ programId, value, onChange }: { programId: string; value: string; onChange: (id: string, muscleGroups: string[], exerciseIds: string[]) => void }) {
+  const { data } = useProgram(programId)
+  const days: ProgramDay[] = [...((data as { days?: ProgramDay[] }).days ?? [])].sort((a, b) => ((a as unknown as { position: number }).position ?? 0) - ((b as unknown as { position: number }).position ?? 0))
+  return (
+    <div className="flex flex-col gap-1.5">
+      <Label>{t("sport.workout.selectDay")}</Label>
+      <select className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm" value={value}
+        onChange={(e) => {
+          const day = days.find((d) => d.id === e.target.value)
+          onChange(e.target.value, day?.muscleGroups ?? [], day?.exerciseIds ?? [])
+        }}>
+        <option value="">—</option>
+        {days.map((d) => (
+          <option key={d.id} value={d.id} disabled={d.isRest}>{d.name}{d.isRest ? " (repos)" : ""}</option>
+        ))}
+      </select>
+    </div>
+  )
+}
 
 function WorkoutSelector({ onSessionCreated }: { onSessionCreated: (sessionId: string, exercises: Exercise[]) => void }) {
   const { data: programData } = usePrograms()
@@ -151,16 +171,16 @@ function WorkoutSelector({ onSessionCreated }: { onSessionCreated: (sessionId: s
   const { start } = useSessionActions()
   const [selectedProgramId, setSelectedProgramId] = useState("")
   const [selectedDayId, setSelectedDayId] = useState("")
-
-  const selectedProgram = programData.programs.find((p) => p.id === selectedProgramId) as ProgramWithDays | undefined
+  const [selectedMuscleGroups, setSelectedMuscleGroups] = useState<string[]>([])
+  const [selectedExerciseIds, setSelectedExerciseIds] = useState<string[]>([])
 
   async function begin() {
     const session = await start.mutateAsync({ programDayId: selectedDayId || undefined })
-    const day = selectedProgram?.days?.find((d) => d.id === selectedDayId)
-    const groups = day?.muscleGroups ?? []
-    const exercises = groups.length
-      ? exerciseData.exercises.filter((e) => groups.includes(e.muscleGroup))
-      : exerciseData.exercises.slice(0, 8)
+    const exercises = selectedExerciseIds.length
+      ? exerciseData.exercises.filter((e) => selectedExerciseIds.includes(e.id))
+      : selectedMuscleGroups.length
+        ? exerciseData.exercises.filter((e) => selectedMuscleGroups.includes(e.muscleGroup))
+        : exerciseData.exercises.slice(0, 8)
     onSessionCreated(session.id, exercises)
   }
 
@@ -168,21 +188,19 @@ function WorkoutSelector({ onSessionCreated }: { onSessionCreated: (sessionId: s
     <div className="flex flex-col gap-4 max-w-sm">
       <div className="flex flex-col gap-1.5">
         <Label>{t("sport.workout.selectProgram")}</Label>
-        <select className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm" value={selectedProgramId} onChange={(e) => { setSelectedProgramId(e.target.value); setSelectedDayId("") }}>
+        <select className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm" value={selectedProgramId} onChange={(e) => { setSelectedProgramId(e.target.value); setSelectedDayId(""); setSelectedMuscleGroups([]); setSelectedExerciseIds([]) }}>
           <option value="">— {t("sport.workout.freeSession")} —</option>
           {programData.programs.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select>
       </div>
-      {selectedProgram && (
-        <div className="flex flex-col gap-1.5">
-          <Label>{t("sport.workout.selectDay")}</Label>
-          <select className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm" value={selectedDayId} onChange={(e) => setSelectedDayId(e.target.value)}>
-            <option value="">—</option>
-            {(selectedProgram.days ?? []).map((d) => (
-              <option key={d.id} value={d.id} disabled={d.isRest}>{d.name}{d.isRest ? " (rest)" : ""}</option>
-            ))}
-          </select>
-        </div>
+      {selectedProgramId && (
+        <Suspense fallback={<Skeleton className="h-9 rounded-md" />}>
+          <ProgramDaySelect
+            programId={selectedProgramId}
+            value={selectedDayId}
+            onChange={(id, groups, exIds) => { setSelectedDayId(id); setSelectedMuscleGroups(groups); setSelectedExerciseIds(exIds) }}
+          />
+        </Suspense>
       )}
       <Button onClick={begin} disabled={start.isPending}>{t("sport.workout.start")}</Button>
     </div>

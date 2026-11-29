@@ -13,6 +13,7 @@ export const sportPrograms = pgTable(
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
+    description: text("description"),
     durationWeeks: integer("duration_weeks"),
     createdAt: tz("created_at").notNull().defaultNow(),
     updatedAt: tz("updated_at").notNull().defaultNow(),
@@ -30,6 +31,7 @@ export const sportProgramDays = pgTable(
     name: text("name").notNull(),
     isRest: boolean("is_rest").notNull().default(false),
     muscleGroups: text("muscle_groups").array().notNull().default([]),
+    exerciseIds: text("exercise_ids").array().notNull().default([]),
     position: integer("position").notNull().default(0),
   },
   (t) => [index("sport_program_days_program_id_idx").on(t.programId, t.position)],

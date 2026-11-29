@@ -15,6 +15,13 @@
       "when": 1795625287631,
       "tag": "0001_baseline",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795979958610,
+      "tag": "0002_add_program_columns",
+      "breakpoints": true
     }
   ]
 }

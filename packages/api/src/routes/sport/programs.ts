@@ -7,21 +7,27 @@ import { requireUser, type GuardEnv } from "../../guards"
 import { json } from "../../validate"
 
 const name = z.string().trim().min(1).max(120)
-const Create = z.object({ name, durationWeeks: z.number().int().positive().optional() })
-const Update = z.object({ name, durationWeeks: z.number().int().positive().nullable() }).partial()
+const description = z.string().trim().max(500)
+const Create = z.object({ name, description: description.optional(), durationWeeks: z.number().int().positive().optional() })
+const Update = z.object({ name, description: description.nullable(), durationWeeks: z.number().int().positive().nullable() }).partial()
 
 const MUSCLE_GROUPS = ["Glutes", "Quadriceps", "Hamstrings", "Calves", "Back", "Chest", "Shoulders", "Biceps", "Triceps", "Abs", "Cardio"] as const
 const muscleGroups = z.array(z.enum(MUSCLE_GROUPS))
 
-const DayCreate = z.object({ name: z.string().trim().min(1).max(60), isRest: z.boolean().default(false), muscleGroups: muscleGroups.default([]), position: z.number().int().default(0) })
-const DayUpdate = z.object({ name: z.string().trim().min(1).max(60), isRest: z.boolean(), muscleGroups: muscleGroups, position: z.number().int() }).partial()
+const exerciseIdList = z.array(z.string().uuid())
+const DayCreate = z.object({ name: z.string().trim().min(1).max(60), isRest: z.boolean().default(false), muscleGroups: muscleGroups.default([]), exerciseIds: exerciseIdList.default([]), position: z.number().int().default(0) })
+const DayUpdate = z.object({ name: z.string().trim().min(1).max(60), isRest: z.boolean(), muscleGroups: muscleGroups, exerciseIds: exerciseIdList, position: z.number().int() }).partial()
 
 const notFound = { error: "not_found" } as const
 const isUuid = (id: string) => z.uuid().safeParse(id).success
 
-const programCols = { id: sportPrograms.id, userId: sportPrograms.userId, name: sportPrograms.name, durationWeeks: sportPrograms.durationWeeks, createdAt: sportPrograms.createdAt, updatedAt: sportPrograms.updatedAt }
-const programListCols = { ...programCols, dayCount: sql<number>`(select count(*)::int from ${sportProgramDays} where ${sportProgramDays.programId} = ${sportPrograms.id})`.as("day_count") }
-const dayCols = { id: sportProgramDays.id, programId: sportProgramDays.programId, name: sportProgramDays.name, isRest: sportProgramDays.isRest, muscleGroups: sportProgramDays.muscleGroups, position: sportProgramDays.position }
+const programCols = { id: sportPrograms.id, userId: sportPrograms.userId, name: sportPrograms.name, description: sportPrograms.description, durationWeeks: sportPrograms.durationWeeks, createdAt: sportPrograms.createdAt, updatedAt: sportPrograms.updatedAt }
+const programListCols = {
+  ...programCols,
+  dayCount: sql<number>`(select count(*)::int from ${sportProgramDays} where ${sportProgramDays.programId} = ${sportPrograms.id})`.as("day_count"),
+  muscleGroupsSummary: sql<string[]>`COALESCE((SELECT array_agg(DISTINCT mg ORDER BY mg) FROM (SELECT unnest(${sportProgramDays.muscleGroups}) AS mg FROM ${sportProgramDays} WHERE ${sportProgramDays.programId} = ${sportPrograms.id} AND ${sportProgramDays.isRest} = false) sub), '{}')`.as("muscle_groups_summary"),
+}
+const dayCols = { id: sportProgramDays.id, programId: sportProgramDays.programId, name: sportProgramDays.name, isRest: sportProgramDays.isRest, muscleGroups: sportProgramDays.muscleGroups, exerciseIds: sportProgramDays.exerciseIds, position: sportProgramDays.position }
 
 const own = (userId: string, id: string) => and(eq(sportPrograms.userId, userId), eq(sportPrograms.id, id))
 
@@ -63,7 +69,7 @@ export const sportProgramsRoutes = new Hono<GuardEnv>()
     const [source] = await db.select(programCols).from(sportPrograms).where(own(userId, id))
     if (!source) return c.json(notFound, 404)
     const days = await db.select(dayCols).from(sportProgramDays).where(eq(sportProgramDays.programId, id)).orderBy(asc(sportProgramDays.position))
-    const [copy] = await db.insert(sportPrograms).values({ userId, name: `${source.name} (copy)`, durationWeeks: source.durationWeeks }).returning(programCols)
+    const [copy] = await db.insert(sportPrograms).values({ userId, name: `${source.name} (copy)`, description: source.description, durationWeeks: source.durationWeeks }).returning(programCols)
     if (days.length) {
       await db.insert(sportProgramDays).values(days.map((d) => ({ ...d, id: undefined, programId: copy!.id })))
     }
