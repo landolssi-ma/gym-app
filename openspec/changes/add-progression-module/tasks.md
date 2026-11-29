@@ -5,15 +5,15 @@
 - [x] 1.1 Create `packages/db/src/schema/sport.ts` with the `sport_progression_photos` table: columns `id` (uuid PK), `userId` (text NOT NULL → `user.id` CASCADE DELETE), `fileId` (uuid NOT NULL → `files.id` CASCADE DELETE), `description` (text, nullable), `takenAt` (date NOT NULL), `createdAt` (timestamptz NOT NULL defaultNow). Add index on `(userId, takenAt)`.
 - [x] 1.2 Export `sportProgressionPhotos` from `packages/db/src/schema/index.ts` and re-export it from `packages/db/src/index.ts` alongside the other schema symbols.
 - [x] 1.3 Add `progression-photo` to `FILE_PURPOSES` in `packages/api/src/files.ts`: `{ types: IMAGES, maxSize: 10 * MB, visibility: "private" }`.
-- [ ] 1.4 Regenerate the baseline migration: delete `packages/db/drizzle/`, run `pnpm db:generate`, then `pnpm db:reset` to apply it locally. Verify `pnpm test` passes.
+- [x] 1.4 Regenerate the baseline migration: delete `packages/db/drizzle/`, run `pnpm db:generate`, then `pnpm db:reset` to apply it locally. Verify `pnpm test` passes.
 
 ## 2. API route
 
-- [ ] 2.1 Create `packages/api/src/routes/sport/progression.ts`: a Hono app mounted with `requireUser`. Implement three routes:
+- [x] 2.1 Create `packages/api/src/routes/sport/progression.ts`: a Hono app mounted with `requireUser`. Implement three routes:
   - `POST /` — validate `{ fileId: z.string().uuid(), description: z.string().trim().max(500).optional(), takenAt: z.string().date() }`. Query `files` for `(id = fileId, uploadedBy = userId, status = 'ready', purpose = 'progression-photo')`; return 404 `not_found` if absent. Insert into `sport_progression_photos`; return 201.
   - `GET /` — select all rows for `userId`, ordered by `takenAt DESC, createdAt DESC`. For each row, generate a 5-minute signed download URL via `deps.storage.downloadUrl("private", file.key)` (look up `files.key` with a join). Return `{ photos: [...] }`.
   - `DELETE /:id` — look up the photo by `(id, userId)`; 404 if absent. Delete the R2 object (tolerate missing via try/catch). Delete the DB row. Return `{ ok: true }`.
-- [ ] 2.2 Mount the progression router in `packages/api/src/index.ts`: import `sportProgressionRoutes` and add `.route("/api/sport/progression", sportProgressionRoutes)` in the route chain. Verify `pnpm typecheck && pnpm test` passes; the route table test should confirm all three new routes answer 401 without a session.
+- [x] 2.2 Mount the progression router in `packages/api/src/index.ts`: import `sportProgressionRoutes` and add `.route("/api/sport/progression", sportProgressionRoutes)` in the route chain. Verify `pnpm typecheck && pnpm test` passes; the route table test should confirm all three new routes answer 401 without a session.
 
 ## 3. i18n, icon, and navigation
 

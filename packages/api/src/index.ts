@@ -22,6 +22,7 @@ import { nutrition } from "./routes/nutrition"
 import { sportExercisesRoutes } from "./routes/sport/exercises"
 import { sportHistoryRoutes } from "./routes/sport/history"
 import { sportProgramsRoutes } from "./routes/sport/programs"
+import { sportProgressionRoutes } from "./routes/sport/progression"
 import { sportSessionsRoutes } from "./routes/sport/sessions"
 
 export { hasDuplicateAuthCookies } from "./middleware"
@@ -126,6 +127,7 @@ export function createApi(makeDeps: () => Deps) {
     .route("/api/sport/exercises", sportExercisesRoutes)
     .route("/api/sport/sessions", sportSessionsRoutes)
     .route("/api/sport/history", sportHistoryRoutes)
+    .route("/api/sport/progression", sportProgressionRoutes)
     .route("/api/admin", admin)
     // Signed by Inngest, so exactOrigin exempts it.
     .on(["GET", "PUT", "POST"], "/api/inngest", (c) => c.var.deps.jobs.serve(jobFunctions(c.var.deps))(c))
