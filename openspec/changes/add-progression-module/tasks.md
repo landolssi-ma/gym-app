@@ -2,9 +2,9 @@
 
 ## 1. Database schema and file purpose
 
-- [ ] 1.1 Create `packages/db/src/schema/sport.ts` with the `sport_progression_photos` table: columns `id` (uuid PK), `userId` (text NOT NULL → `user.id` CASCADE DELETE), `fileId` (uuid NOT NULL → `files.id` CASCADE DELETE), `description` (text, nullable), `takenAt` (date NOT NULL), `createdAt` (timestamptz NOT NULL defaultNow). Add index on `(userId, takenAt)`.
-- [ ] 1.2 Export `sportProgressionPhotos` from `packages/db/src/schema/index.ts` and re-export it from `packages/db/src/index.ts` alongside the other schema symbols.
-- [ ] 1.3 Add `progression-photo` to `FILE_PURPOSES` in `packages/api/src/files.ts`: `{ types: IMAGES, maxSize: 10 * MB, visibility: "private" }`.
+- [x] 1.1 Create `packages/db/src/schema/sport.ts` with the `sport_progression_photos` table: columns `id` (uuid PK), `userId` (text NOT NULL → `user.id` CASCADE DELETE), `fileId` (uuid NOT NULL → `files.id` CASCADE DELETE), `description` (text, nullable), `takenAt` (date NOT NULL), `createdAt` (timestamptz NOT NULL defaultNow). Add index on `(userId, takenAt)`.
+- [x] 1.2 Export `sportProgressionPhotos` from `packages/db/src/schema/index.ts` and re-export it from `packages/db/src/index.ts` alongside the other schema symbols.
+- [x] 1.3 Add `progression-photo` to `FILE_PURPOSES` in `packages/api/src/files.ts`: `{ types: IMAGES, maxSize: 10 * MB, visibility: "private" }`.
 - [ ] 1.4 Regenerate the baseline migration: delete `packages/db/drizzle/`, run `pnpm db:generate`, then `pnpm db:reset` to apply it locally. Verify `pnpm test` passes.
 
 ## 2. API route

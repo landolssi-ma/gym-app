@@ -1,6 +1,7 @@
-import { boolean, index, integer, pgTable, real, text, timestamp, uuid } from "drizzle-orm/pg-core"
+import { boolean, date, index, integer, pgTable, real, text, timestamp, uuid } from "drizzle-orm/pg-core"
 
 import { user } from "./auth"
+import { files } from "./files"
 
 const tz = (name: string) => timestamp(name, { withTimezone: true })
 
@@ -85,4 +86,21 @@ export const sportSessionSets = pgTable(
     setIndex: integer("set_index").notNull().default(0),
   },
   (t) => [index("sport_session_sets_session_id_idx").on(t.sessionId, t.setIndex)],
+)
+
+export const sportProgressionPhotos = pgTable(
+  "sport_progression_photos",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    fileId: uuid("file_id")
+      .notNull()
+      .references(() => files.id, { onDelete: "cascade" }),
+    description: text("description"),
+    takenAt: date("taken_at").notNull(),
+    createdAt: tz("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("sport_progression_photos_user_id_idx").on(t.userId, t.takenAt)],
 )
