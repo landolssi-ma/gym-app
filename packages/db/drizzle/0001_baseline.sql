@@ -64,4 +64,18 @@ CREATE INDEX "sport_exercises_user_id_idx" ON "sport_exercises" USING btree ("us
 CREATE INDEX "sport_program_days_program_id_idx" ON "sport_program_days" USING btree ("program_id","position");--> statement-breakpoint
 CREATE INDEX "sport_programs_user_id_idx" ON "sport_programs" USING btree ("user_id","created_at");--> statement-breakpoint
 CREATE INDEX "sport_session_sets_session_id_idx" ON "sport_session_sets" USING btree ("session_id","set_index");--> statement-breakpoint
-CREATE INDEX "sport_sessions_user_id_idx" ON "sport_sessions" USING btree ("user_id","started_at");
+CREATE INDEX "sport_sessions_user_id_idx" ON "sport_sessions" USING btree ("user_id","started_at");--> statement-breakpoint
+CREATE TABLE "sport_progression_photos" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" text NOT NULL,
+	"uploaded_by" text,
+	"file_id" uuid NOT NULL,
+	"description" text,
+	"taken_at" date NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "sport_progression_photos" ADD CONSTRAINT "sport_progression_photos_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "sport_progression_photos" ADD CONSTRAINT "sport_progression_photos_uploaded_by_user_id_fk" FOREIGN KEY ("uploaded_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "sport_progression_photos" ADD CONSTRAINT "sport_progression_photos_file_id_files_id_fk" FOREIGN KEY ("file_id") REFERENCES "public"."files"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+CREATE INDEX "sport_progression_photos_org_id_idx" ON "sport_progression_photos" USING btree ("organization_id","taken_at");
