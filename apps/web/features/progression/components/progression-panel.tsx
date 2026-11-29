@@ -90,6 +90,7 @@ function PhotoCard({ photo, onError }: { photo: ProgressionPhoto; onError: (err:
   const actions = usePhotoActions()
   return (
     <div className="group relative overflow-hidden rounded-panel border border-border bg-card">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={photo.url} alt={photo.description ?? photo.takenAt} className="aspect-square w-full object-cover" />
       <div className="p-2">
         <p className="text-xs font-medium">{photo.takenAt}</p>
