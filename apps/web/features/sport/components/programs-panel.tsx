@@ -177,7 +177,7 @@ function ScheduleDialogContent({ programId }: { programId: string }) {
     setSelectedGroups((prev) => prev.includes(g) ? prev.filter((x) => x !== g) : [...prev, g])
 
   return (
-    <div className="flex flex-col gap-3 max-h-[60vh] overflow-y-auto pr-1">
+    <div className="flex flex-col gap-3 max-h-drawer overflow-y-auto pr-1">
       {!days.length && (
         <p className="py-4 text-center text-sm text-muted-foreground">{t("sport.programs.noDays")}</p>
       )}
