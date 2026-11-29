@@ -17,10 +17,10 @@
 
 ## 3. i18n, icon, and navigation
 
-- [ ] 3.1 Add `"progression": "Progression"` under the `nav` key in `packages/i18n/src/en.json`.
-- [ ] 3.2 Add a `sport.progression` namespace in `packages/i18n/src/en.json` with at least: `empty`, `upload`, `uploadTitle`, `descriptionLabel`, `descriptionPlaceholder`, `takenAtLabel`, `save`, `cancel`, `delete`, `deleteTitle`, `deleteBody`.
-- [ ] 3.3 Export `CameraIcon` from `packages/ui/src/components/icons.tsx` (add to an existing `export {…} from "lucide-react"` line or a new one).
-- [ ] 3.4 Add `{ href: "/progression", label: "nav.progression", Icon: CameraIcon }` to the `NAV` array in `apps/web/config/nav.ts`, placed after the sport entry (if present) or after dashboard. Import `CameraIcon` from `@workspace/ui/components/icons`. Verify `pnpm typecheck` passes.
+- [x] 3.1 Add `"progression": "Progression"` under the `nav` key in `packages/i18n/src/en.json`.
+- [x] 3.2 Add a `sport.progression` namespace in `packages/i18n/src/en.json` with at least: `empty`, `upload`, `uploadTitle`, `descriptionLabel`, `descriptionPlaceholder`, `takenAtLabel`, `save`, `cancel`, `delete`, `deleteTitle`, `deleteBody`.
+- [x] 3.3 Export `CameraIcon` from `packages/ui/src/components/icons.tsx` (add to an existing `export {…} from "lucide-react"` line or a new one).
+- [x] 3.4 Add `{ href: "/progression", label: "nav.progression", Icon: CameraIcon }` to the `NAV` array in `apps/web/config/nav.ts`, placed after the sport entry (if present) or after dashboard. Import `CameraIcon` from `@workspace/ui/components/icons`. Verify `pnpm typecheck` passes.
 
 ## 4. Feature and page
 

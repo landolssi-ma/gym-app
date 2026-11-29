@@ -38,3 +38,4 @@ export { DumbbellIcon, DropletIcon, TargetIcon, CalendarDaysIcon, ChevronRightIc
 export { RefreshCwIcon } from "lucide-react"
 export { BadgeCheckIcon, BookOpenIcon, ChartColumnIcon, HandshakeIcon, LeafIcon, ListOrderedIcon, MessageSquareQuoteIcon, NewspaperIcon, PanelTopIcon, ShoppingBagIcon } from "lucide-react"
 export { CreditCardIcon, FolderIcon, LogOutIcon, SettingsIcon, ShieldIcon, UserIcon } from "lucide-react"
+export { CameraIcon } from "lucide-react"

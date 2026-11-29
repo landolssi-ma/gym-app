@@ -117,7 +117,8 @@
     "admin": "Platform admin",
     "projects": "Projects",
     "nutrition": "Nutrition",
-    "sport": "Sport"
+    "sport": "Sport",
+    "progression": "Progression"
   },
   "app": {
     "openMenu": "Open menu",
@@ -639,6 +640,19 @@
       "weight": "Weight (kg)",
       "reps": "Reps",
       "date": "Date"
+    },
+    "progression": {
+      "empty": "No photos yet. Upload your first progress photo.",
+      "upload": "Upload photo",
+      "uploadTitle": "Add progress photo",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Optional note about this photo",
+      "takenAtLabel": "Date",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleteTitle": "Delete this photo?",
+      "deleteBody": "This photo will be permanently deleted."
     }
   }
 }
