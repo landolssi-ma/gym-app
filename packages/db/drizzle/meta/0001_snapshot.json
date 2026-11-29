@@ -2119,12 +2119,6 @@
           "notNull": true,
           "default": "gen_random_uuid()"
         },
-        "organization_id": {
-          "name": "organization_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
         "uploaded_by": {
           "name": "uploaded_by",
           "type": "text",
@@ -2155,14 +2149,20 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
         }
       },
       "indexes": {
-        "sport_progression_photos_org_id_idx": {
-          "name": "sport_progression_photos_org_id_idx",
+        "sport_progression_photos_user_id_idx": {
+          "name": "sport_progression_photos_user_id_idx",
           "columns": [
             {
-              "expression": "organization_id",
+              "expression": "user_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -2181,34 +2181,6 @@
         }
       },
       "foreignKeys": {
-        "sport_progression_photos_organization_id_organization_id_fk": {
-          "name": "sport_progression_photos_organization_id_organization_id_fk",
-          "tableFrom": "sport_progression_photos",
-          "tableTo": "organization",
-          "schemaTo": "public",
-          "columnsFrom": [
-            "organization_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "sport_progression_photos_uploaded_by_user_id_fk": {
-          "name": "sport_progression_photos_uploaded_by_user_id_fk",
-          "tableFrom": "sport_progression_photos",
-          "tableTo": "user",
-          "schemaTo": "public",
-          "columnsFrom": [
-            "uploaded_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
         "sport_progression_photos_file_id_files_id_fk": {
           "name": "sport_progression_photos_file_id_files_id_fk",
           "tableFrom": "sport_progression_photos",
@@ -2216,6 +2188,20 @@
           "schemaTo": "public",
           "columnsFrom": [
             "file_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "sport_progression_photos_user_id_user_id_fk": {
+          "name": "sport_progression_photos_user_id_user_id_fk",
+          "tableFrom": "sport_progression_photos",
+          "tableTo": "user",
+          "schemaTo": "public",
+          "columnsFrom": [
+            "user_id"
           ],
           "columnsTo": [
             "id"

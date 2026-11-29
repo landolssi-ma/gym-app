@@ -1,6 +1,6 @@
 import { boolean, date, index, integer, pgTable, real, text, timestamp, uuid } from "drizzle-orm/pg-core"
 
-import { organization, user } from "./auth"
+import { user } from "./auth"
 import { files } from "./files"
 
 const tz = (name: string) => timestamp(name, { withTimezone: true })
@@ -92,11 +92,9 @@ export const sportProgressionPhotos = pgTable(
   "sport_progression_photos",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    organizationId: text("organization_id")
+    userId: text("user_id")
       .notNull()
-      .references(() => organization.id, { onDelete: "cascade" }),
-    // Who uploaded — set null if the user is removed from the platform (org keeps the record).
-    uploadedBy: text("uploaded_by").references(() => user.id, { onDelete: "set null" }),
+      .references(() => user.id, { onDelete: "cascade" }),
     fileId: uuid("file_id")
       .notNull()
       .references(() => files.id, { onDelete: "cascade" }),
@@ -104,5 +102,5 @@ export const sportProgressionPhotos = pgTable(
     takenAt: date("taken_at").notNull(),
     createdAt: tz("created_at").notNull().defaultNow(),
   },
-  (t) => [index("sport_progression_photos_org_id_idx").on(t.organizationId, t.takenAt)],
+  (t) => [index("sport_progression_photos_user_id_idx").on(t.userId, t.takenAt)],
 )

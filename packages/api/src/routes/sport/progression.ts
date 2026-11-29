@@ -4,7 +4,7 @@ import { z } from "zod"
 import { and, eq, files, sportProgressionPhotos } from "@workspace/db"
 
 import { removeFile } from "../files"
-import { requireActiveOrg, requireUser, type GuardEnv } from "../../guards"
+import { requireUser, type GuardEnv } from "../../guards"
 import { json } from "../../validate"
 
 const Create = z.object({
@@ -17,26 +17,26 @@ const notFound = { error: "not_found" } as const
 const isUuid = (id: string) => z.uuid().safeParse(id).success
 
 export const sportProgressionRoutes = new Hono<GuardEnv>()
-  .use(requireUser, requireActiveOrg)
+  .use(requireUser)
   .post("/", json(Create), async (c) => {
-    const { deps, orgId, userId } = c.var
+    const { deps, userId } = c.var
     const { fileId, description, takenAt } = c.req.valid("json")
 
-    // Verify the file belongs to this user/org and is a confirmed progression photo.
+    // Verify the file belongs to this user and is a confirmed progression photo.
     const [file] = await deps.db
       .select({ id: files.id })
       .from(files)
-      .where(and(eq(files.id, fileId), eq(files.organizationId, orgId), eq(files.uploadedBy, userId), eq(files.status, "ready"), eq(files.purpose, "progression-photo")))
+      .where(and(eq(files.id, fileId), eq(files.userId, userId), eq(files.status, "ready"), eq(files.purpose, "progression-photo")))
     if (!file) return c.json(notFound, 404)
 
     const [row] = await deps.db
       .insert(sportProgressionPhotos)
-      .values({ organizationId: orgId, uploadedBy: userId, fileId, description, takenAt })
+      .values({ userId, fileId, description, takenAt })
       .returning({ id: sportProgressionPhotos.id, fileId: sportProgressionPhotos.fileId, description: sportProgressionPhotos.description, takenAt: sportProgressionPhotos.takenAt, createdAt: sportProgressionPhotos.createdAt })
     return c.json(row!, 201)
   })
   .get("/", async (c) => {
-    const { deps, orgId, userId } = c.var
+    const { deps, userId } = c.var
 
     const rows = await deps.db
       .select({
@@ -49,7 +49,7 @@ export const sportProgressionRoutes = new Hono<GuardEnv>()
       })
       .from(sportProgressionPhotos)
       .innerJoin(files, eq(sportProgressionPhotos.fileId, files.id))
-      .where(and(eq(sportProgressionPhotos.organizationId, orgId), eq(sportProgressionPhotos.uploadedBy, userId)))
+      .where(eq(sportProgressionPhotos.userId, userId))
       .orderBy(sportProgressionPhotos.takenAt, sportProgressionPhotos.createdAt)
 
     const photos = await Promise.all(
@@ -61,7 +61,7 @@ export const sportProgressionRoutes = new Hono<GuardEnv>()
     return c.json({ photos })
   })
   .delete("/:id", async (c) => {
-    const { deps, orgId, userId } = c.var
+    const { deps, userId } = c.var
     const id = c.req.param("id")
     if (!isUuid(id)) return c.json(notFound, 404)
 
@@ -70,7 +70,7 @@ export const sportProgressionRoutes = new Hono<GuardEnv>()
       .select({ fileId: sportProgressionPhotos.fileId, fileKey: files.key, fileVisibility: files.visibility })
       .from(sportProgressionPhotos)
       .innerJoin(files, eq(sportProgressionPhotos.fileId, files.id))
-      .where(and(eq(sportProgressionPhotos.id, id), eq(sportProgressionPhotos.organizationId, orgId), eq(sportProgressionPhotos.uploadedBy, userId)))
+      .where(and(eq(sportProgressionPhotos.id, id), eq(sportProgressionPhotos.userId, userId)))
     if (!row) return c.json(notFound, 404)
 
     // Delete via removeFile: removes the R2 object (tolerates missing), deletes the files row,
