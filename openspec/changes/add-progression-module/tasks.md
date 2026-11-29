@@ -24,13 +24,13 @@
 
 ## 4. Feature and page
 
-- [ ] 4.1 Create `apps/web/features/progression/keys.ts` with a `progressionKeys` query-key factory following the pattern of `apps/web/features/sport/keys.ts`.
-- [ ] 4.2 Create `apps/web/features/progression/services.ts` with typed `hc` client calls: `listPhotos(api)`, `createPhoto(api, json)`, `deletePhoto(api, id)`.
-- [ ] 4.3 Create `apps/web/features/progression/hooks.ts` with `usePhotos()` (suspense query over `listPhotos`), `usePhotoActions()` (mutations for create and delete via `useMutation`, each invalidating the photos query on success).
-- [ ] 4.4 Create `apps/web/features/progression/components/progression-panel.tsx` — a `"use client"` component that:
+- [x] 4.1 Create `apps/web/features/progression/keys.ts` with a `progressionKeys` query-key factory following the pattern of `apps/web/features/sport/keys.ts`.
+- [x] 4.2 Create `apps/web/features/progression/services.ts` with typed `hc` client calls: `listPhotos(api)`, `createPhoto(api, json)`, `deletePhoto(api, id)`.
+- [x] 4.3 Create `apps/web/features/progression/hooks.ts` with `usePhotos()` (suspense query over `listPhotos`), `usePhotoActions()` (mutations for create and delete via `useMutation`, each invalidating the photos query on success).
+- [x] 4.4 Create `apps/web/features/progression/components/progression-panel.tsx` — a `"use client"` component that:
   - Shows an empty state with an upload prompt when no photos exist.
   - Renders a `grid-cols-2 sm:grid-cols-3 lg:grid-cols-4` photo grid where each card displays the photo (via `url`), date (`takenAt`), and optional description, plus a delete icon button that opens `ConfirmDeleteDialog`.
   - Provides an upload dialog (triggered by a button in the top-right of `AppShell`'s `actions` prop): file input + description textarea + date input (defaults to today) → calls `useUpload("progression-photo")` → on success calls `createPhoto({ fileId, description, takenAt })`.
   - Wraps data in `FeatureBoundary` with a skeleton. All text uses `t("sport.progression.*")` keys.
-- [ ] 4.5 Create `apps/web/features/progression/index.ts` exporting `ProgressionPanel` and the hooks/services needed by the page.
-- [ ] 4.6 Create `apps/web/app/(app)/(shell)/progression/page.tsx` using `AppShell` with title `t("nav.progression")` and rendering `<ProgressionPanel />`. Verify `pnpm typecheck && pnpm test` passes.
+- [x] 4.5 Create `apps/web/features/progression/index.ts` exporting `ProgressionPanel` and the hooks/services needed by the page.
+- [x] 4.6 Create `apps/web/app/(app)/(shell)/progression/page.tsx` using `AppShell` with title `t("nav.progression")` and rendering `<ProgressionPanel />`. Verify `pnpm typecheck && pnpm test` passes.
