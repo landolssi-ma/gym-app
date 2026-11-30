@@ -127,8 +127,8 @@ export function SignInPanel({
     if (variant === "password") return setError({ field: "password", key: res.status === 429 ? "auth.errorRateLimited" : "auth.passwordWrong" })
     if (res.code === "PASSWORD_COMPROMISED") return setError({ field: "password", key: "auth.passwordBreached" })
     if (res.code === "PASSWORD_TOO_SHORT") return setError({ field: "password", key: "auth.passwordShort" })
-    // An existing email gets the same "check your inbox" answer, so sign-up does not reveal accounts.
-    setNotice(t("auth.signUpSent", { email: email.trim() }))
+    // shortcut: account may exist — switch to password sign-in so the user can log in directly
+    switchTo("password")
   }
 
   async function forgot() {
