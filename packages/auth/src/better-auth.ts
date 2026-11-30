@@ -76,17 +76,17 @@ export function createBetterAuth(c: AuthConfig) {
     emailAndPassword: {
       enabled: true,
       minPasswordLength: 8,
-      // Password sign-in waits for a verified email (refused with EMAIL_NOT_VERIFIED, which resends).
-      requireEmailVerification: true,
-      autoSignIn: false,
+      // shortcut: email verification disabled until Resend is configured, upgrade when email is live
+      requireEmailVerification: false,
+      autoSignIn: true,
       password: { hash: hashPassword, verify: verifyPassword },
       resetPasswordTokenExpiresIn: PASSWORD_RESET_MINUTES * 60,
       revokeSessionsOnPasswordReset: true,
       sendResetPassword: ({ user, url }) => c.sendPasswordReset({ email: user.email, url }),
     },
     emailVerification: {
-      sendOnSignUp: true,
-      sendOnSignIn: true,
+      sendOnSignUp: false,
+      sendOnSignIn: false,
       autoSignInAfterVerification: true,
       sendVerificationEmail: ({ user, url }) => c.sendVerificationEmail({ email: user.email, url }),
     },
