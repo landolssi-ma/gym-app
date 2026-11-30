@@ -127,8 +127,13 @@ export function SignInPanel({
     if (variant === "password") return setError({ field: "password", key: res.status === 429 ? "auth.errorRateLimited" : "auth.passwordWrong" })
     if (res.code === "PASSWORD_COMPROMISED") return setError({ field: "password", key: "auth.passwordBreached" })
     if (res.code === "PASSWORD_TOO_SHORT") return setError({ field: "password", key: "auth.passwordShort" })
-    // shortcut: account may exist — switch to password sign-in so the user can log in directly
-    switchTo("password")
+    if (res.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
+      switchTo("password")
+      setNotice(t("auth.emailExists"))
+      return
+    }
+    // Any other signup error (e.g. server error): show form-level error instead of silently switching
+    return setError({ field: "form", key: "auth.errorUnexpected" })
   }
 
   async function forgot() {

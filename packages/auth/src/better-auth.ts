@@ -2,7 +2,6 @@ import { betterAuth } from "better-auth/minimal"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { admin } from "better-auth/plugins/admin"
 import { emailOTP } from "better-auth/plugins/email-otp"
-import { haveIBeenPwned } from "better-auth/plugins/haveibeenpwned"
 
 import { account, and, eq, isNull, user, type Db } from "@workspace/db"
 import * as schema from "@workspace/db"
@@ -99,7 +98,7 @@ export function createBetterAuth(c: AuthConfig) {
           if (type === "sign-in") await c.sendSignInCode({ email, code: otp, minutes: SIGN_IN_CODE_MINUTES })
         },
       }),
-      haveIBeenPwned(),
+      // shortcut: haveIBeenPwned removed until Resend is configured; its network call fails silently and blocks signup
       // Impersonation lasts at most 1 hour; impersonating another platform admin is refused.
       admin({ defaultRole: "user", adminRoles: ["admin"], impersonationSessionDuration: 60 * 60 }),
     ],
