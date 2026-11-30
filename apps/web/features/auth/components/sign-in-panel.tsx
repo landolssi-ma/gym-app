@@ -119,7 +119,7 @@ export function SignInPanel({
     // The verification link signs the person in and lands on the return path.
     const res = variant === "signup" ? await signUpWithPassword(email.trim(), password, returnTo) : await signInWithPassword(email.trim(), password, returnTo)
     setPending(null)
-    if (res.ok && variant === "signup") return setNotice(t("auth.signUpSent", { email: email.trim() }))
+    if (res.ok && variant === "signup") return onSignedIn()
     if (res.ok) return onSignedIn()
     if (banned(res.code)) return
     // Better Auth resends the confirmation link on this refusal.
