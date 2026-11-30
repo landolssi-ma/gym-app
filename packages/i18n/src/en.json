@@ -99,7 +99,7 @@
     "passwordBreached": "This password has appeared in a data breach. Choose a different one.",
     "signUpSubmit": "Create account",
     "signUpSent": "Check your inbox: we sent a link to {email} to confirm it. The link signs you in.",
-    "emailExists": "An account with this email already exists. Enter your password below, or use "Sign in with email code" if you don't have one.",
+    "emailExists": "An account with this email already exists. Enter your password, or use the email code option if you do not have a password.",
     "errorUnexpected": "Something went wrong. Please try again.",
     "termsLead": "By continuing you agree to the",
     "termsLink": "Terms",
