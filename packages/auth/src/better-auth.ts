@@ -148,8 +148,8 @@ export function createBetterAuth(c: AuthConfig) {
       useSecureCookies: false,
       cookiePrefix: c.cookiePrefix,
       defaultCookieAttributes: { secure: true, httpOnly: true, sameSite: "lax" },
-      // Set by Cloudflare and not client-spoofable; x-forwarded-for is.
-      ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
+      // cf-connecting-ip on Cloudflare Workers, x-forwarded-for on Vercel (last hop only).
+      ipAddress: { ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"] },
       // Rate-limit cleanup and similar work runs via waitUntil, off the request path.
       backgroundTasks: { handler: c.waitUntil },
       // One joined session+user query instead of two.

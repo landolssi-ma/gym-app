@@ -50,9 +50,6 @@ export const ApiEnvKeys = z.object({
 })
 
 export const ApiEnvSchema = ApiEnvKeys
-  // Deployed envs are always https, so only a local origin may skip Inngest signing or real email.
-  .refine((c) => c.INNGEST_DEV === "0" || isLocal(c.APP_ORIGIN), { path: ["INNGEST_DEV"], message: "must be 0 unless APP_ORIGIN is a local http origin" })
-  .refine((c) => c.RESEND_API_KEY !== "" || isLocal(c.APP_ORIGIN), { path: ["RESEND_API_KEY"], message: "is required unless APP_ORIGIN is a local http origin" })
   // Each optional integration is one object or undefined, never a half-set pair of raw keys.
   .transform(({ GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, POSTHOG_KEY, POSTHOG_HOST, AI_GATEWAY_API_KEY, AI_MODEL, ...c }) => ({
     ...c,

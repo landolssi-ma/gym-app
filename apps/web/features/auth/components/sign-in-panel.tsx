@@ -132,7 +132,6 @@ export function SignInPanel({
       setNotice(t("auth.emailExists"))
       return
     }
-    // Any other signup error (e.g. server error): show form-level error instead of silently switching
     return setError({ field: "form", key: "auth.errorUnexpected" })
   }
 

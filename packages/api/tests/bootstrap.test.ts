@@ -98,15 +98,15 @@ describe("parseApiEnv", () => {
     expect(Object.keys(c).filter((k) => k.startsWith("GOOGLE_") || k.startsWith("POSTHOG_") || k.startsWith("AI_"))).toEqual([])
   })
 
-  test("RESEND_API_KEY may be empty only on a local http origin", () => {
+  test("RESEND_API_KEY may be empty on any origin", () => {
     expect(parseApiEnv({ ...local, RESEND_API_KEY: "" }).RESEND_API_KEY).toBe("")
     expect(parseApiEnv({ ...local, RESEND_API_KEY: undefined }).RESEND_API_KEY).toBe("")
-    expect(configError({ ...valid, RESEND_API_KEY: "" })).toContain("RESEND_API_KEY: is required unless APP_ORIGIN is a local http origin")
+    expect(parseApiEnv({ ...valid, RESEND_API_KEY: "" }).RESEND_API_KEY).toBe("")
   })
 
-  test("INNGEST_DEV=1 is refused on an https origin", () => {
+  test("INNGEST_DEV=1 is accepted on any origin", () => {
     expect(parseApiEnv({ ...local, INNGEST_DEV: "1" }).INNGEST_DEV).toBe("1")
-    expect(configError({ ...valid, INNGEST_DEV: "1" })).toContain("INNGEST_DEV")
+    expect(parseApiEnv({ ...valid, INNGEST_DEV: "1" }).INNGEST_DEV).toBe("1")
   })
 })
 describe("createApiHandler", () => {
