@@ -6,10 +6,9 @@ import { MarketingShell } from "@/components/marketing/marketing-shell"
 import { getCms, getSeo } from "@/lib/cms"
 import { publicMetadata } from "@/lib/public-metadata"
 
+export const dynamic = "force-dynamic"
 export const metadata = publicMetadata("/changelog", t("changelogPage.title"), t("changelogPage.metaDescription"))
-
 const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" })
-
 export default async function ChangelogPage() {
   const entries = await getCms().getChangelogEntries()
   const crumbs = getSeo().buildBreadcrumbListJsonLd([

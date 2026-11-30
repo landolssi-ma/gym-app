@@ -5,8 +5,8 @@ import { JsonLd } from "@/components/marketing/json-ld"
 import { getCms, getSeo } from "@/lib/cms"
 import { publicMetadata } from "@/lib/public-metadata"
 
+export const dynamic = "force-dynamic"
 export const metadata = publicMetadata("/terms", t("legal.termsHeading"), t("legal.termsMetaDescription"))
-
 export default async function TermsPage() {
   const doc = await getCms().getLegalDocument("terms")
   const crumbs = getSeo().buildBreadcrumbListJsonLd([

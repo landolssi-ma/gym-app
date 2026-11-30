@@ -6,8 +6,8 @@ import { site } from "@/config/site"
 import { getCms, getSeo } from "@/lib/cms"
 import { publicMetadata } from "@/lib/public-metadata"
 
+export const dynamic = "force-dynamic"
 export const metadata = publicMetadata("/privacy", t("legal.privacyHeading"), t("legal.privacyMetaDescription"))
-
 export default async function PrivacyPage() {
   const doc = await getCms().getLegalDocument("privacy")
   const crumbs = getSeo().buildBreadcrumbListJsonLd([
