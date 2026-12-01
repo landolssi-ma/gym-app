@@ -11,16 +11,12 @@ const authClient = createAuthClient({
 // EMAIL_NOT_VERIFIED, BANNED_USER, ...); the sign-in UI maps it to a message.
 export type Result = { ok: boolean; status?: number; code?: string }
 
-async function toResult(call: () => Promise<{ error?: { status?: number; code?: string; message?: string } | null }>): Promise<Result> {
+async function toResult(call: () => Promise<{ error?: { status?: number; code?: string } | null }>): Promise<Result> {
   try {
     const res = await call()
-    if (res.error) {
-      console.error("[auth] error", { status: res.error.status, code: res.error.code, message: res.error.message })
-      return { ok: false, status: res.error.status, code: res.error.code }
-    }
+    if (res.error) return { ok: false, status: res.error.status, code: res.error.code }
     return { ok: true }
-  } catch (e) {
-    console.error("[auth] exception", e)
+  } catch {
     return { ok: false }
   }
 }

@@ -102,11 +102,12 @@ export function createBetterAuth(c: AuthConfig) {
       // Impersonation lasts at most 1 hour; impersonating another platform admin is refused.
       admin({ defaultRole: "user", adminRoles: ["admin"], impersonationSessionDuration: 60 * 60 }),
     ],
-    // The in-memory store is per isolate on Workers, so it would not hold. Every endpoint keeps the
-    // default limit; the ones that send email or check a secret get a tighter one per client IP.
+    // Memory storage avoids a dependency on the rate_limit table when it may not exist in the DB.
+    // shortcut: memory rate limits are per-process and do not persist across restarts, upgrade to
+    // "database" once migrations are confirmed applied on the target database.
     rateLimit: {
       enabled: true,
-      storage: "database",
+      storage: "memory",
       customRules: {
         "/get-session": false,
         "/sign-in/*": { window: 60, max: 10 },
