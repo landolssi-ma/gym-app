@@ -24,7 +24,13 @@ const ORIGIN_EXEMPT = new Set(["/api/inngest"])
 
 export const exactOrigin = (): MiddlewareHandler<AppEnv> => async (c, next) => {
   const safe = c.req.method === "GET" || c.req.method === "HEAD" || c.req.method === "OPTIONS"
-  if (!safe && !ORIGIN_EXEMPT.has(c.req.path) && c.req.header("origin") !== c.var.deps.config.appOrigin)
-    return c.json({ error: "forbidden_origin" }, 403)
+  if (!safe && !ORIGIN_EXEMPT.has(c.req.path)) {
+    const origin = c.req.header("origin") ?? ""
+    const host = c.req.header("host")
+    // Allow if origin matches APP_ORIGIN or the request's own host (handles Vercel preview URLs
+    // where APP_ORIGIN may differ from the actual deployment hostname).
+    const allowed = origin === c.var.deps.config.appOrigin || (!!host && origin === `https://${host}`)
+    if (!allowed) return c.json({ error: "forbidden_origin" }, 403)
+  }
   await next()
 }
