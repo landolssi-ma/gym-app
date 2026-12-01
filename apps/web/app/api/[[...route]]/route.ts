@@ -6,10 +6,13 @@ const waitUntil = (p: Promise<unknown>): void => {
   p.catch((e) => console.error(e))
 }
 
-// On Vercel, VERCEL_URL is the actual deployment hostname. Override APP_ORIGIN so the origin
-// check and Better Auth's trustedOrigins both match what the browser sends. For a custom domain,
-// set APP_ORIGIN to that domain and unset VERCEL_URL (or rely on APP_ORIGIN alone).
-if (process.env.VERCEL_URL) process.env.APP_ORIGIN = `https://${process.env.VERCEL_URL}`
+// On Vercel, VERCEL_PROJECT_PRODUCTION_URL is the stable production hostname
+// (e.g. gym-app-tau-wine.vercel.app); VERCEL_URL is a unique per-deployment URL and differs.
+// Override APP_ORIGIN before the first createApiHandler call so Better Auth's trustedOrigins
+// and our exactOrigin() middleware both match what the browser sends as Origin.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL
+if (vercelHost) process.env.APP_ORIGIN = `https://${vercelHost}`
+console.log("[route] APP_ORIGIN:", process.env.APP_ORIGIN, "VERCEL_HOST:", vercelHost)
 
 const handle = (req: Request) => createApiHandler(process.env, { waitUntil, site })(req)
 
