@@ -47,6 +47,9 @@ export const ApiEnvKeys = z.object({
   AI_GATEWAY_API_KEY: optional(secret),
   // A Vercel AI Gateway model id such as anthropic/claude-sonnet-5.
   AI_MODEL: optional(z.string().regex(/^[^/\s]+\/\S+$/, "must be a provider/model id")),
+  // Auto-set by Vercel to the deployment hostname; used to trust the actual deployment origin
+  // when APP_ORIGIN is set to a different value (e.g. a production domain on a preview deploy).
+  VERCEL_URL: optional(z.string()),
 })
 
 export const ApiEnvSchema = ApiEnvKeys
@@ -117,6 +120,7 @@ export function createDeps(c: ApiEnv, opts: HandlerOptions): Deps {
     storage: createStorage({ endpoint: c.S3_ENDPOINT, accessKeyId: c.S3_ACCESS_KEY_ID, secretAccessKey: c.S3_SECRET_ACCESS_KEY, bucket: c.S3_BUCKET, appOrigin: c.APP_ORIGIN }),
     jobs,
     get auth() {
+      const vercelOrigin = c.VERCEL_URL ? `https://${c.VERCEL_URL}` : undefined
       return (auth ??= createAuth({
         db,
         secret: c.BETTER_AUTH_SECRET,
@@ -124,6 +128,7 @@ export function createDeps(c: ApiEnv, opts: HandlerOptions): Deps {
         cookiePrefix: site.cookiePrefix,
         waitUntil: opts.waitUntil,
         google: c.google,
+        extraTrustedOrigins: vercelOrigin && vercelOrigin !== c.APP_ORIGIN ? [vercelOrigin] : undefined,
         sendSignInCode: ({ email, code, minutes }) => mail.send("signInCode", email, { code, minutes }),
         sendVerificationEmail: ({ email, url }) => mail.send("verifyEmail", email, { url }),
         sendPasswordReset: ({ email, url }) => mail.send("passwordReset", email, { url }),

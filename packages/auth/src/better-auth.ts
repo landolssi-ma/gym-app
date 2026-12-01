@@ -20,6 +20,8 @@ export type AuthConfig = {
   waitUntil: (p: Promise<unknown>) => void
   // Absent when Google sign-in is not configured.
   google?: { clientId: string; clientSecret: string }
+  // Additional origins to trust, e.g. the Vercel deployment URL when it differs from appOrigin.
+  extraTrustedOrigins?: string[]
   sendSignInCode: (data: { email: string; code: string; minutes: number }) => Promise<void>
   sendVerificationEmail: (data: { email: string; url: string }) => Promise<void>
   sendPasswordReset: (data: { email: string; url: string }) => Promise<void>
@@ -55,7 +57,7 @@ export function createBetterAuth(c: AuthConfig) {
   return betterAuth({
     baseURL: c.appOrigin,
     secret: c.secret,
-    trustedOrigins: [c.appOrigin],
+    trustedOrigins: [c.appOrigin, ...(c.extraTrustedOrigins ?? [])],
     database: drizzleAdapter(c.db, { provider: "pg", schema }),
     user: {
       additionalFields: {
