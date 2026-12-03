@@ -17,7 +17,7 @@ export function generateMetadata(): Metadata {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${fontSans.variable} ${fontHeading.variable} ${fontMono.variable} font-sans antialiased`}>
-      <body>
+      <body suppressHydrationWarning>
         <PublicConfigProvider value={getPublicConfig()}>{children}</PublicConfigProvider>
       </body>
     </html>

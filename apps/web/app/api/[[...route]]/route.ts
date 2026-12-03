@@ -12,7 +12,6 @@ const waitUntil = (p: Promise<unknown>): void => {
 // and our exactOrigin() middleware both match what the browser sends as Origin.
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL
 if (vercelHost) process.env.APP_ORIGIN = `https://${vercelHost}`
-console.log("[route] APP_ORIGIN:", process.env.APP_ORIGIN, "VERCEL_HOST:", vercelHost)
 
 const handle = (req: Request) => createApiHandler(process.env, { waitUntil, site })(req)
 

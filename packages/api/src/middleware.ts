@@ -28,8 +28,9 @@ export const exactOrigin = (): MiddlewareHandler<AppEnv> => async (c, next) => {
     const origin = c.req.header("origin") ?? ""
     const host = c.req.header("host")
     // Allow if origin matches APP_ORIGIN or the request's own host (handles Vercel preview URLs
-    // where APP_ORIGIN may differ from the actual deployment hostname).
-    const allowed = origin === c.var.deps.config.appOrigin || (!!host && origin === `https://${host}`)
+    // and local dev where the actual port differs from APP_ORIGIN; both http and https).
+    const allowed = origin === c.var.deps.config.appOrigin ||
+      (!!host && (origin === `https://${host}` || origin === `http://${host}`))
     if (!allowed) return c.json({ error: "forbidden_origin" }, 403)
   }
   await next()
